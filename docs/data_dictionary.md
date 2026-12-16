@@ -39,6 +39,7 @@ erDiagram
 | is_london | True for the 33 London boroughs (incl. City of London) |
 | households_000_latest | Households in the area, thousands, from the latest homelessness release (used as the denominator for supply rates and council homelessness duty rates) |
 | map_location | `"<name>, England, United Kingdom"` for map visuals |
+| map_x, map_y | Position of the council's dot on the dashboard's map, from `data/lookups/council_map_positions.csv`. Dots are placed roughly where councils are, with one equal-sized dot each, so they don't show exact locations or areas |
 
 ### dim_region (10 rows)
 
@@ -47,6 +48,10 @@ Nine English regions plus an `England` row (`is_england_total = True`). The Engl
 ### dim_date (daily, 1 Apr 2009 to 31 Dec 2026)
 
 Calendar and UK financial year (April to March) attributes: `financial_year` ("2024/25"), `fiscal_quarter`, `quarter_label` ("Jan to Mar 2026"), sort columns, and quarter and year-end flags.
+
+### map_metric (5 rows, only in Power BI)
+
+The buttons above the map: Homelessness, Pressure score, New lettings, Social homes and Rent gap. It isn't related to any other table. The `Map Value` and `Map Colour` measures read which button is selected.
 
 ## Facts
 

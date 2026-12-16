@@ -1,43 +1,58 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "f708192av30",
   "position": {
-    "x": 1423,
-    "y": 625,
+    "x": 1008,
+    "y": 876,
     "z": 30000,
-    "height": 40,
-    "width": 40,
+    "height": 150,
+    "width": 370,
     "tabOrder": 30000
   },
   "visual": {
-    "visualType": "image",
-    "drillFilterOtherVisuals": true,
+    "visualType": "textbox",
     "objects": {
       "general": [
         {
           "properties": {
-            "imageUrl": {
-              "expr": {
-                "ResourcePackageItem": {
-                  "PackageName": "RegisteredResources",
-                  "PackageType": 1,
-                  "ItemName": "ico_check_gold.svg"
-                }
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Check",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "14pt",
+                      "color": "#FFFFFF"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "4pt",
+                      "color": "#5E5A68"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "29 automated checks run on every build. About half compare the results with published totals.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "12pt",
+                      "color": "#C6C1D0"
+                    }
+                  }
+                ]
               }
-            }
-          }
-        }
-      ],
-      "imageScaling": [
-        {
-          "properties": {
-            "imageScalingType": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Fit'"
-                }
-              }
-            }
+            ]
           }
         }
       ]
@@ -56,7 +71,7 @@
           }
         }
       ],
-      "dropShadow": [
+      "border": [
         {
           "properties": {
             "show": {
@@ -69,7 +84,7 @@
           }
         }
       ],
-      "border": [
+      "dropShadow": [
         {
           "properties": {
             "show": {
@@ -129,6 +144,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

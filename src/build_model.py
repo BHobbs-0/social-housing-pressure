@@ -5,7 +5,8 @@ Run from the repository root:
     python src/build_model.py --no-download
 
 Outputs
-    dim_local_authority.csv       one row per current English local authority (296)
+    dim_local_authority.csv       one row per current English local authority (296), with map
+                                  positions from data/lookups/council_map_positions.csv
     dim_region.csv                9 English regions plus an England row
     dim_date.csv                  daily calendar with financial year and quarter labels
     fact_homelessness.csv         quarterly H-CLIC duties and temporary accommodation by LA
@@ -28,6 +29,7 @@ import homelessness
 import prp
 
 LA = r"^E0[6-9]\d{6}$"
+LOOKUPS = config.PROCESSED.parent / "lookups"
 
 
 def build_dim_local_authority(relets: pd.DataFrame, hless: pd.DataFrame) -> pd.DataFrame:
@@ -41,6 +43,12 @@ def build_dim_local_authority(relets: pd.DataFrame, hless: pd.DataFrame) -> pd.D
     )
     # Power BI map visuals geocode more reliably with a country suffix
     dim["map_location"] = dim["la_name"] + ", England, United Kingdom"
+    # Grid positions for the council tile map. They are a layout, not true locations.
+    positions = pd.read_csv(LOOKUPS / "council_map_positions.csv")
+    dim = dim.merge(positions, on="la_code", how="left", validate="one_to_one")
+    if dim[["map_x", "map_y"]].isna().any().any():
+        missing = dim.loc[dim["map_x"].isna(), "la_name"].tolist()
+        raise ValueError(f"No map position for: {missing}. Add them to data/lookups/council_map_positions.csv")
     return dim.sort_values(["region_name", "la_name"]).reset_index(drop=True)
 
 

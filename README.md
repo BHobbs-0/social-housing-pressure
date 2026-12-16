@@ -13,36 +13,36 @@ I built a Power BI dashboard that compares social housing and homelessness in al
 
 ## See the dashboard
 
-You can filter by region, council or year, and open a profile of any council.
+Colour the map five ways, filter by region or year, or click a council to see its figures. Every council has its own profile page.
 
-![Walkthrough of the dashboard, moving between its pages and filtering by region](docs/images/walkthrough.gif)
+![Walkthrough of the dashboard: changing what the map shows, filtering to the North East, then moving through the other pages](docs/images/walkthrough.gif)
 
 <details>
 <summary>See every page</summary>
 
 **Overview**
 
-![Overview page: headline figures, temporary accommodation over time and by region](docs/images/01-overview.png)
+![Overview page: headline figures, a map with one dot for each council, and charts comparing London with other regions](docs/images/01-overview.png)
 
 **Homelessness**
 
-![Homelessness page: temporary accommodation and homelessness duties over time, with a table of councils](docs/images/02-homelessness.png)
+![Homelessness page: temporary accommodation in London and the rest of England over time, households owed help each year, and a table of councils](docs/images/02-homelessness.png)
 
-**Social housing supply**
+**Pressure**
 
-![Supply page: new lettings by year, housing association homes and social homes by region](docs/images/03-supply.png)
+![Pressure page: temporary accommodation plotted against new lettings for each council, with a table of councils ranked by pressure score](docs/images/03-pressure.png)
 
-**Pressure by council**
+**Supply and rents**
 
-![Pressure page: temporary accommodation plotted against new lettings, with councils ranked by pressure index](docs/images/04-pressure.png)
-
-**Rents**
-
-![Rents page: social and market rents by region, and the councils where they are closest and furthest apart](docs/images/05-rents.png)
+![Supply and rents page: new lettings by year, social homes and re-lets by region, and social rents compared with market rents](docs/images/04-supply-and-rents.png)
 
 **Council profile**
 
-![Council profile page, showing Hackney](docs/images/07-council-profile.png)
+![Council profile page, showing Newham](docs/images/05-council-profile.png)
+
+**Notes**
+
+![Notes page: sources, limits, how the pressure score works and what the terms mean](docs/images/06-notes.png)
 
 </details>
 
@@ -96,7 +96,7 @@ Homelessness, lettings and housing stock are published separately, in spreadshee
 2. **Read.** The layout of the homelessness tables changed several times. The code finds most columns by checking that the figures add up, instead of relying on fixed positions.
 3. **Match the councils.** Dozens of councils merged or changed code between 2009 and 2024. Everything is converted to the 296 councils that exist now.
 4. **Check.** 29 automated checks run at the end of every build. About half compare the results with published totals, and the rest look for problems such as missing or duplicated councils.
-5. **Show.** The dashboard uses a star schema (shared council, region and date tables) and 54 DAX measures.
+5. **Show.** The dashboard uses a star schema (shared council, region and date tables) and 120 DAX measures.
 
 **Where to find things**
 
@@ -162,6 +162,7 @@ To redraw the images on this page, run `pip install pillow`, then `python docs/b
 - [`powerbi`](powerbi): the dashboard, saved as text files so changes can be tracked
 - [`src`](src): the Python code
 - [`data/processed`](data/processed): the cleaned tables the dashboard uses
+- [`data/lookups`](data/lookups): where each council sits on the dashboard's map
 - [`docs`](docs): the PDF, data dictionary and images
 
 </details>

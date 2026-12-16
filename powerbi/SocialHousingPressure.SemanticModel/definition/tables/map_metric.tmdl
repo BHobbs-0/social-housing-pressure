@@ -1,0 +1,33 @@
+/// Choices for the "Colour the map by" buttons. Not related to any other table: the Map measures read the selection.
+table map_metric
+	lineageTag: 799a8b25-8d36-59e6-93ce-bc15b16fce2f
+
+	column metric
+		dataType: string
+		lineageTag: 427f99ca-5132-55ef-9e20-a0d873478284
+		summarizeBy: none
+		sourceColumn: [metric]
+		sortByColumn: metric_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column metric_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4e7e85dc-1224-52f3-a879-c169a596f947
+		summarizeBy: none
+		sourceColumn: [metric_order]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition map_metric = calculated
+		mode: import
+		source =
+				DATATABLE (
+				    "metric", STRING,
+				    "metric_order", INTEGER,
+				    { { "Homelessness", 1 }, { "Pressure score", 2 }, { "New lettings", 3 }, { "Social homes", 4 }, { "Rent gap", 5 } }
+				)
+
+	annotation PBI_Id = 154ce1875f485ca29c0e929624a3cc55

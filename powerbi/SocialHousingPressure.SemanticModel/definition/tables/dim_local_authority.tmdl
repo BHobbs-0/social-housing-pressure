@@ -87,13 +87,36 @@ table dim_local_authority
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Column on the council tile map. Positions are a layout, not true locations.
+	column map_x
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fcc38833-fcf6-59c2-b4bd-7bd6848abb68
+		summarizeBy: none
+		sourceColumn: map_x
+
+		annotation SummarizationSetBy = User
+
+	/// Row on the council tile map
+	column map_y
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: cf6eab14-661b-54b3-8911-d05061aa2ad6
+		summarizeBy: none
+		sourceColumn: map_y
+
+		annotation SummarizationSetBy = User
+
 	partition dim_local_authority = m
 		mode: import
 		source =
 				fnLoadCsv("dim_local_authority.csv", {
 				    {"la_code", type text}, {"la_name", type text}, {"region_code", type text},
 				    {"region_name", type text}, {"la_type", type text}, {"is_london", type logical},
-				    {"households_000_latest", type number}, {"map_location", type text}
+				    {"households_000_latest", type number}, {"map_location", type text},
+				    {"map_x", Int64.Type}, {"map_y", Int64.Type}
 				})
 
 	annotation PBI_NavigationStepName = Navigation

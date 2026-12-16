@@ -1,17 +1,16 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "a2b3c4d5v01",
   "position": {
-    "x": 115,
-    "y": 38,
+    "x": 40,
+    "y": 32,
     "z": 1000,
-    "height": 80,
-    "width": 80,
+    "height": 36,
+    "width": 36,
     "tabOrder": 1000
   },
   "visual": {
     "visualType": "image",
-    "drillFilterOtherVisuals": true,
     "objects": {
       "general": [
         {
@@ -21,7 +20,7 @@
                 "ResourcePackageItem": {
                   "PackageName": "RegisteredResources",
                   "PackageType": 1,
-                  "ItemName": "ico_logo_gold.svg"
+                  "ItemName": "ico_brand.svg"
                 }
               }
             }
@@ -56,7 +55,7 @@
           }
         }
       ],
-      "dropShadow": [
+      "border": [
         {
           "properties": {
             "show": {
@@ -69,7 +68,7 @@
           }
         }
       ],
-      "border": [
+      "dropShadow": [
         {
           "properties": {
             "show": {
@@ -128,7 +127,21 @@
             }
           }
         }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'House icon'"
+                }
+              }
+            }
+          }
+        }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

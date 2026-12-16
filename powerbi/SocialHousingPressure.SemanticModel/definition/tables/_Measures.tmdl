@@ -606,6 +606,484 @@ table _Measures
 		displayFolder: 1 Homelessness
 		lineageTag: 7402d84a-bd01-555a-a8ac-88ff431e317d
 
+	/// Change in households in TA since the first quarter in the data, 30 September 2019
+	measure 'TA Change since Sep 2019 %' =
+			VAR _now = [Households in TA]
+			VAR _base = CALCULATE ( [Households in TA], REMOVEFILTERS ( dim_date ), dim_date[date] = DATE ( 2019, 9, 30 ) )
+			RETURN
+			    IF ( ISBLANK ( _now ) || ISBLANK ( _base ), BLANK (), DIVIDE ( _now - _base, _base ) )
+		formatString: +0%;-0%;0%
+		displayFolder: 1 Homelessness
+		lineageTag: a7041752-a68c-52b7-a1fc-bc6a3e348046
+
+	measure 'London Share of TA %' =
+			VAR _london = CALCULATE ( [Households in TA], REMOVEFILTERS ( dim_local_authority ), REMOVEFILTERS ( dim_region ), dim_region[region_name] = "London" )
+			VAR _england = CALCULATE ( [Households in TA], REMOVEFILTERS ( dim_local_authority ), REMOVEFILTERS ( dim_region ) )
+			RETURN
+			    DIVIDE ( _london, _england )
+		formatString: 0%
+		displayFolder: 1 Homelessness
+		lineageTag: 121d7b83-42c3-55cf-b133-3ff5e18a1378
+
+	measure 'Map X' = MAX ( dim_local_authority[map_x] )
+		formatString: 0
+		displayFolder: 8 Map
+		lineageTag: 55677e33-bca0-528b-a366-45aac251296a
+
+	measure 'Map Y' = MAX ( dim_local_authority[map_y] )
+		formatString: 0
+		displayFolder: 8 Map
+		lineageTag: 5acb1646-be4b-5408-8098-1c4f66abe129
+
+	/// The number behind each council's colour, for whichever measure is chosen
+	measure 'Map Value' =
+			SWITCH (
+			    SELECTEDVALUE ( map_metric[metric], "Homelessness" ),
+			    "Homelessness", [TA per 1,000 Households],
+			    "Pressure score", [Pressure Index 2024/25],
+			    "New lettings", [Lettings per 1,000 (Latest Year)],
+			    "Social homes", [Social Homes per 1,000 Households],
+			    "Rent gap", 100 * [Social Rent as % of Market]
+			)
+		formatString: #,0.0
+		displayFolder: 8 Map
+		lineageTag: 6021b090-a2bf-5838-bc9e-6ec32a17d5ae
+
+	/// Five fixed bands per measure, so a colour means the same thing whatever is filtered
+	measure 'Map Colour' =
+			VAR _m = SELECTEDVALUE ( map_metric[metric], "Homelessness" )
+			VAR _v = [Map Value]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _v ), "#E6E3EA",
+			        _v < SWITCH ( _m, "Homelessness", 1, "Pressure score", 20, "New lettings", 6, "Social homes", 100, "Rent gap", 40 ), "#F3E3BC",
+			        _v < SWITCH ( _m, "Homelessness", 2.5, "Pressure score", 40, "New lettings", 9, "Social homes", 140, "Rent gap", 50 ), "#E6C373",
+			        _v < SWITCH ( _m, "Homelessness", 5, "Pressure score", 60, "New lettings", 12, "Social homes", 180, "Rent gap", 60 ), "#CF9A2E",
+			        _v < SWITCH ( _m, "Homelessness", 15, "Pressure score", 80, "New lettings", 15, "Social homes", 240, "Rent gap", 70 ), "#96630C",
+			        "#553404"
+			    )
+		displayFolder: 8 Map
+		lineageTag: 1eb8b6d4-697a-581d-85a2-dc9854d2a54f
+
+	/// Picture of the map key, drawn to match the chosen measure
+	measure 'Map Legend' =
+			VAR _m = SELECTEDVALUE ( map_metric[metric], "Homelessness" )
+			VAR _l0 = SWITCH ( _m, "Homelessness", "Under 1", "Pressure score", "Under 20", "New lettings", "Under 6", "Social homes", "Under 100", "Rent gap", "Under 40%25" )
+			VAR _l1 = SWITCH ( _m, "Homelessness", "1 to 2.5", "Pressure score", "20 to 40", "New lettings", "6 to 9", "Social homes", "100 to 140", "Rent gap", "40%25 to 50%25" )
+			VAR _l2 = SWITCH ( _m, "Homelessness", "2.5 to 5", "Pressure score", "40 to 60", "New lettings", "9 to 12", "Social homes", "140 to 180", "Rent gap", "50%25 to 60%25" )
+			VAR _l3 = SWITCH ( _m, "Homelessness", "5 to 15", "Pressure score", "60 to 80", "New lettings", "12 to 15", "Social homes", "180 to 240", "Rent gap", "60%25 to 70%25" )
+			VAR _l4 = SWITCH ( _m, "Homelessness", "15 or more", "Pressure score", "80 or more", "New lettings", "15 or more", "Social homes", "240 or more", "Rent gap", "70%25 or more" )
+			RETURN
+			    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 592 34'><g font-family='Segoe UI' font-size='12.5' fill='%235E5A68'><rect x='0' y='2' width='98' height='10' rx='5' fill='%23F3E3BC'/><rect x='104' y='2' width='98' height='10' rx='5' fill='%23E6C373'/><rect x='208' y='2' width='98' height='10' rx='5' fill='%23CF9A2E'/><rect x='312' y='2' width='98' height='10' rx='5' fill='%2396630C'/><rect x='416' y='2' width='98' height='10' rx='5' fill='%23553404'/><rect x='520' y='2' width='72' height='10' rx='5' fill='%23E6E3EA'/><text x='520' y='28'>No data</text>"
+			        & "<text x='0' y='28'>" & _l0 & "</text>"
+			        & "<text x='104' y='28'>" & _l1 & "</text>"
+			        & "<text x='208' y='28'>" & _l2 & "</text>"
+			        & "<text x='312' y='28'>" & _l3 & "</text>"
+			        & "<text x='416' y='28'>" & _l4 & "</text>"
+			        & "</g></svg>"
+		displayFolder: 8 Map
+		lineageTag: e1bc8c8e-3566-558c-abfc-056d714a4c29
+		dataCategory: ImageUrl
+
+	/// States a finding for all of England, or just names the area when a region is chosen
+	measure 'Map Title' =
+			VAR _region = IF ( HASONEVALUE ( dim_region[region_name] ), VALUES ( dim_region[region_name] ) )
+			VAR _area =
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _region ), "the selected regions",
+			        _region IN { "London", "Yorkshire and The Humber" }, _region,
+			        "the " & _region
+			    )
+			RETURN
+			    IF (
+			        ISFILTERED ( dim_region ),
+			        SWITCH (
+			            SELECTEDVALUE ( map_metric[metric], "Homelessness" ),
+			            "Homelessness", "Temporary accommodation in ",
+			            "Pressure score", "Pressure scores in ",
+			            "New lettings", "New lettings in ",
+			            "Social homes", "Social homes in ",
+			            "Rent gap", "Social and market rents in "
+			        ) & _area,
+			        SWITCH (
+			            SELECTEDVALUE ( map_metric[metric], "Homelessness" ),
+			            "Homelessness", "Homelessness pressure is concentrated in London",
+			            "Pressure score", "The highest pressure scores cluster in and around London",
+			            "New lettings", "New lettings are scarcest in London and the South East",
+			            "Social homes", "Social homes are most common in inner London and the North East",
+			            "Rent gap", "Social rent saves tenants most in London and the South"
+			        )
+			    )
+		displayFolder: 8 Map
+		lineageTag: 7999198d-1f1a-5dc7-90e6-9c1522d571ad
+
+	/// Points to London on the map, and disappears when London is filtered out
+	measure 'Map London Label' = IF ( NOT ISFILTERED ( dim_region ) || "London" IN VALUES ( dim_region[region_name] ), UNICHAR ( 8593 ) & " London", "" )
+		displayFolder: 8 Map
+		lineageTag: 319fd06b-3993-54eb-a0e9-dff7288be0b7
+
+	measure 'Map Subtitle' =
+			SWITCH (
+			    SELECTEDVALUE ( map_metric[metric], "Homelessness" ),
+			    "Homelessness", "Households in temporary accommodation per 1,000, " & [Latest Quarter Label],
+			    "Pressure score", "Score out of 100 for 2024/25. Darker means more pressure",
+			    "New lettings", "New social lettings per 1,000 households, latest year",
+			    "Social homes", "Social homes per 1,000 households, April 2024",
+			    "Rent gap", "Social rent as a share of market rent, 2024/25. Paler means a bigger gap"
+			)
+		displayFolder: 8 Map
+		lineageTag: d5851095-fe7f-5f47-a5ba-eacc5d73be2b
+
+	/// For regional charts: also fills the England row, so England can be shown as a comparison bar
+	measure 'TA Rate incl England' = IF ( SELECTEDVALUE ( dim_region[is_england_total] ) = TRUE (), CALCULATE ( [TA per 1,000 Households], REMOVEFILTERS ( dim_region ) ), [TA per 1,000 Households] )
+		formatString: 0.0
+		displayFolder: 8 Map
+		lineageTag: 32d507e7-19bb-583d-8060-aae0fb9d743e
+
+	/// For regional charts: also fills the England row, so England can be shown as a comparison bar
+	measure 'TA Growth incl England' = IF ( SELECTEDVALUE ( dim_region[is_england_total] ) = TRUE (), CALCULATE ( [TA Change since Sep 2019 %], REMOVEFILTERS ( dim_region ) ), [TA Change since Sep 2019 %] )
+		formatString: +0%;-0%;0%
+		displayFolder: 8 Map
+		lineageTag: d7374c81-8bc1-54fb-a095-747185a2e39b
+
+	/// Gold for London, pale purple for England, purple for everywhere else
+	measure 'Colour London' = SWITCH ( SELECTEDVALUE ( dim_region[region_name] ), "London", "#BD861C", "England", "#8A819E", "#4B4460" )
+		displayFolder: 8 Map
+		lineageTag: 8f2d2a52-ac07-5f62-910d-2ecb3df50735
+
+	measure 'Colour London Council' = IF ( SELECTEDVALUE ( dim_local_authority[region_name] ) = "London", "#BD861C", "#4B4460" )
+		displayFolder: 8 Map
+		lineageTag: 1ed5feb8-709e-54d1-aba2-6f5a4698587e
+
+	measure 'Headline Overview' =
+			VAR _label = [Selection Label]
+			VAR _who = IF ( _label IN { "North East", "North West", "East Midlands", "West Midlands", "South East", "South West", "East of England" }, "The " & _label, _label )
+			VAR _n = [Households in TA]
+			RETURN
+			    IF (
+			        ISBLANK ( _n ),
+			        _who & " did not report a temporary accommodation figure",
+			        _who & IF ( LEFT ( _who, 8 ) = "Selected" || RIGHT ( _who, 8 ) = "councils", " have ", " has " ) & FORMAT ( _n, "#,0" ) & " households in temporary accommodation"
+			    )
+		displayFolder: 7 Report text
+		lineageTag: 8014c4dc-a401-54a4-88ad-2789eb1a82df
+
+	measure 'Note TA' =
+			VAR _since = [TA Change since Sep 2019 %]
+			VAR _year = [TA Change vs Year Earlier %]
+			RETURN
+			    IF ( ISBLANK ( _since ) && ISBLANK ( _year ), "No earlier figures to compare", "" )
+			        & IF ( ISBLANK ( _since ), "", FORMAT ( ABS ( _since ), "0%" ) & IF ( _since >= 0, " more", " fewer" ) & " than in September 2019" )
+			        & IF ( ISBLANK ( _year ), "", ", " & FORMAT ( ABS ( _year ), "0.0%" ) & IF ( _year >= 0, " more", " fewer" ) & " than a year earlier" )
+		displayFolder: 7 Report text
+		lineageTag: 69e3adff-cdce-5b1e-800b-392961667eda
+
+	measure 'Note Children' = IF ( ISBLANK ( [TA Households with Children %] ), "No figure reported", FORMAT ( [TA Households with Children %], "0%" ) & " of these households include children" )
+		displayFolder: 7 Report text
+		lineageTag: 1fb4908a-14d8-55f7-9c25-0ddb2b1048c8
+
+	measure 'Note Rate' = VAR _r = DIVIDE ( [TA per 1,000 Households], [TA per 1,000 (England)] ) RETURN IF ( ISBLANK ( _r ), "No figure reported", IF ( ABS ( _r - 1 ) < 0.005, "London: " & FORMAT ( CALCULATE ( [TA per 1,000 Households], REMOVEFILTERS ( dim_local_authority ), dim_region[region_name] = "London" ), "0.0" ), IF ( _r > 1, FORMAT ( _r, "0.0" ) & " times the", "Below the" ) & " England rate of " & FORMAT ( [TA per 1,000 (England)], "0.0" ) ) )
+		displayFolder: 7 Report text
+		lineageTag: 9e7f92dc-59e2-5f0f-9581-bf3efb8e11aa
+
+	measure 'Note Lettings' =
+			VAR _now = [New Lettings Latest Year]
+			VAR _years = ADDCOLUMNS ( ALL ( dim_date[financial_year] ), "@n", CALCULATE ( [New Lettings], REMOVEFILTERS ( dim_date ), dim_date[financial_year] = EARLIER ( dim_date[financial_year] ) ) )
+			VAR _peak = MAXX ( _years, [@n] )
+			VAR _peakYear = MAXX ( FILTER ( _years, [@n] = _peak ), dim_date[financial_year] )
+			RETURN
+			    IF (
+			        ISBLANK ( _now ), "No lettings data for this year",
+			        IF ( _now = _peak, "The most in any year since 2009/10", FORMAT ( 1 - DIVIDE ( _now, _peak ), "0%" ) & " below the " & _peakYear & " peak" )
+			    )
+		displayFolder: 7 Report text
+		lineageTag: beddf412-7b09-53c7-999c-d84f623a5d47
+
+	measure 'Note Rent' = IF ( ISBLANK ( [Social Rent as % of Market] ), "No market rent published", FORMAT ( [Avg Social Re-let Rent], "£#,0" ) & " a week, against " & FORMAT ( [Avg Market Rent], "£#,0" ) & " on the market" )
+		displayFolder: 7 Report text
+		lineageTag: f5a161ff-80f3-5f02-8e8a-45010a7a4ee5
+
+	measure 'Note Prevention' = "The rest were already homeless when the council accepted a duty"
+		displayFolder: 7 Report text
+		lineageTag: fc0e3cb3-f59e-5447-b07e-90b6fe1758ff
+
+	measure 'Note Stock' = FORMAT ( [Social Homes per 1,000 Households], "#,0" ) & " for every 1,000 households"
+		displayFolder: 7 Report text
+		lineageTag: cb66c0b4-4d86-520b-880e-f1a0960dba82
+
+	measure 'Note Relets' = "About 1 in " & FORMAT ( DIVIDE ( 1, [Re-let Rate %] ), "0" ) & " came up for letting in 2024/25"
+		displayFolder: 7 Report text
+		lineageTag: d33397b7-dec4-53d0-9d87-5f2301b68c73
+
+	measure 'Note HA' = "Housing associations now own " & IF ( [HA Social Homes] >= 1000000, FORMAT ( DIVIDE ( [HA Social Homes], 1000000 ), "0.00" ) & " million", FORMAT ( [HA Social Homes], "#,0" ) )
+		displayFolder: 7 Report text
+		lineageTag: f26ae114-e461-55e4-999c-ea678d178ca9
+
+	measure 'Title Trend' =
+			VAR _c = [TA Change since Sep 2019 %]
+			RETURN
+			    IF ( ISBLANK ( _c ), "Temporary accommodation over time", "Temporary accommodation is " & IF ( _c >= 0, "up ", "down " ) & FORMAT ( ABS ( _c ), "0%" ) & " since 2019" )
+		displayFolder: 7 Report text
+		lineageTag: 7c693406-70d4-5f83-9d78-b2cbfa1e7d6c
+
+	measure 'Title Region Rate' =
+			VAR _l = CALCULATE ( [TA per 1,000 Households], REMOVEFILTERS ( dim_local_authority ), REMOVEFILTERS ( dim_region ), dim_region[region_name] = "London" )
+			RETURN
+			    "London's rate is " & FORMAT ( DIVIDE ( _l, [TA per 1,000 (England)] ), "0.0" ) & " times the England average"
+		displayFolder: 7 Report text
+		lineageTag: fc96eab0-8d65-51b5-a20f-00c7cfc873e4
+
+	measure 'Title Growth' =
+			VAR _l = CALCULATE ( [TA Change since Sep 2019 %], REMOVEFILTERS ( dim_local_authority ), REMOVEFILTERS ( dim_region ), dim_region[region_name] = "London" )
+			VAR _r = CALCULATE ( [TA Change since Sep 2019 %], REMOVEFILTERS ( dim_local_authority ), REMOVEFILTERS ( dim_region ), dim_region[region_group] = "Rest of England" )
+			RETURN
+			    IF ( _r > _l, "It's growing faster outside London", "It's growing faster in London" )
+		displayFolder: 7 Report text
+		lineageTag: 58903e42-453d-5c85-a3a3-89a6d88eb4e5
+
+	measure 'Title London Share' = FORMAT ( [London Share of TA %], "0%" ) & " of households in temporary accommodation are in London"
+		displayFolder: 7 Report text
+		lineageTag: 8abb8651-9fb9-5172-b86f-2d488eb35f2e
+
+	measure 'Title Duties' =
+			VAR _s = [Prevention Share Latest Year]
+			RETURN
+			    IF ( _s < 0.5, "Most households are already homeless when helped", "Most households are helped before losing their home" )
+		displayFolder: 7 Report text
+		lineageTag: 92490a64-eefb-5683-b97c-a93baf36a8ca
+
+	measure 'Top Pressure Council' =
+			VAR _t = FILTER ( ADDCOLUMNS ( VALUES ( dim_local_authority[la_name] ), "@s", [Pressure Index 2024/25] ), NOT ISBLANK ( [@s] ) )
+			RETURN
+			    MAXX ( TOPN ( 1, _t, [@s], DESC, dim_local_authority[la_name], ASC ), dim_local_authority[la_name] )
+		displayFolder: 5 Pressure
+		lineageTag: b12272e2-edb4-5eea-86b1-ebb64e3812aa
+
+	measure 'Top Pressure Score' = MAXX ( VALUES ( dim_local_authority[la_name] ), [Pressure Index 2024/25] )
+		formatString: 0
+		displayFolder: 5 Pressure
+		lineageTag: a846dbb1-1d2f-512b-8df6-d686fdc3a68b
+
+	/// Compares whole-number scores, as shown on the chart, so ties are named as ties
+	measure 'Title Top Pressure' =
+			VAR _t = FILTER ( ADDCOLUMNS ( VALUES ( dim_local_authority[la_name] ), "@s", [Pressure Index 2024/25] ), NOT ISBLANK ( [@s] ) )
+			VAR _best = ROUND ( MAXX ( _t, [@s] ), 0 )
+			VAR _tied = FILTER ( _t, ROUND ( [@s], 0 ) = _best )
+			RETURN
+			    SWITCH (
+			        COUNTROWS ( _tied ),
+			        BLANK (), "No pressure score",
+			        1, [Top Pressure Council] & " has the highest pressure score",
+			        2, CONCATENATEX ( _tied, dim_local_authority[la_name], " and ", dim_local_authority[la_name], ASC ) & " share the top score",
+			        COUNTROWS ( _tied ) & " councils share the top score"
+			    )
+		displayFolder: 7 Report text
+		lineageTag: 19d40be8-4c59-5eaa-9890-af8a41753814
+
+	measure 'Note Top Pressure' =
+			VAR _c = [Top Pressure Council]
+			VAR _t = CALCULATE ( [TA per 1,000 Households], dim_local_authority[la_name] = _c )
+			RETURN
+			    "Scores " & [Top Pressure Score] & " out of 100. " & FORMAT ( _t, "0" ) & " per 1,000 in temporary accommodation"
+		displayFolder: 7 Report text
+		lineageTag: 124629fc-909a-5565-9c74-26d726c32ebf
+
+	measure 'Councils Scored' = COUNTROWS ( FILTER ( VALUES ( dim_local_authority[la_name] ), NOT ISBLANK ( [Pressure Index 2024/25] ) ) )
+		formatString: 0
+		displayFolder: 5 Pressure
+		lineageTag: ac488417-0bb4-53ef-bcf9-58517ad6d6f2
+
+	measure 'Note Scored' = VAR _n = [Councils in Selection] - [Councils Scored] RETURN SWITCH ( _n, 0, "Out of 100", 1, "Out of 100. One council has no score because a return was missing", "Out of 100. " & _n & " have no score because a return was missing" ) & ". Other columns are per 1,000 households"
+		displayFolder: 7 Report text
+		lineageTag: dfd738ff-857e-50f7-b5bb-5511c3d444a8
+
+	/// Small line of households in TA since 2019, scaled from zero to that council's own peak
+	measure 'TA Sparkline' =
+			VAR _pts =
+			    CALCULATETABLE (
+			        SELECTCOLUMNS (
+			            FILTER ( fact_homelessness, NOT ISBLANK ( fact_homelessness[households_in_ta] ) ),
+			            "@d", fact_homelessness[quarter_end],
+			            "@v", fact_homelessness[households_in_ta]
+			        ),
+			        REMOVEFILTERS ( dim_date )
+			    )
+			VAR _max = MAXX ( _pts, [@v] )
+			VAR _xy = ADDCOLUMNS ( _pts, "@x", 3 + 112 * DIVIDE ( [@d] - DATE ( 2019, 9, 30 ), DATE ( 2026, 3, 31 ) - DATE ( 2019, 9, 30 ) ), "@y", 23 - 19 * DIVIDE ( [@v], _max ) )
+			VAR _last = TOPN ( 1, _xy, [@d], DESC )
+			RETURN
+			    IF (
+			        HASONEVALUE ( dim_local_authority[la_name] ) && COUNTROWS ( _pts ) > 1,
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 26'><polyline fill='none' stroke='%234B4460' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' points='"
+			            & CONCATENATEX ( _xy, FORMAT ( [@x], "0.0" ) & "," & FORMAT ( [@y], "0.0" ), " ", [@d], ASC )
+			            & "'/><circle r='3' fill='%23BD861C' cx='" & FORMAT ( MAXX ( _last, [@x] ), "0.0" ) & "' cy='" & FORMAT ( MAXX ( _last, [@y] ), "0.0" ) & "'/></svg>"
+			    )
+		displayFolder: 8 Map
+		lineageTag: 6e0f4c90-68ab-50d6-855d-9546df9c077d
+		dataCategory: ImageUrl
+
+	measure 'Title Lettings' =
+			VAR _now = [New Lettings Latest Year]
+			RETURN
+			    IF ( ISBLANK ( _now ), "New social lettings", "New social lettings are " & SUBSTITUTE ( [Note Lettings], "The most", "the most" ) )
+		displayFolder: 7 Report text
+		lineageTag: db3029dc-66d4-57aa-a2f8-3b747ee0e353
+
+	/// 1 for the five lowest and five highest councils in the selection, used to filter the chart
+	measure 'Rent Extremes' =
+			VAR _me = [Social Rent as % of Market]
+			VAR _t = FILTER ( ADDCOLUMNS ( ALLSELECTED ( dim_local_authority[la_name] ), "@r", [Social Rent as % of Market] ), NOT ISBLANK ( [@r] ) )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _me )
+			            && ( COUNTROWS ( FILTER ( _t, [@r] < _me ) ) < 5 || COUNTROWS ( FILTER ( _t, [@r] > _me ) ) < 5 ),
+			        1
+			    )
+		formatString: 0
+		displayFolder: 4 Rents and affordability (weekly, GBP)
+		lineageTag: 48cbbd20-f373-5b55-b8a4-cb9c57d687b5
+
+	measure 'Title Rent Range' =
+			VAR _t = FILTER ( ADDCOLUMNS ( ALLSELECTED ( dim_local_authority[la_name] ), "@r", [Social Rent as % of Market] ), NOT ISBLANK ( [@r] ) )
+			VAR _a = TOPN ( 1, _t, [@r], ASC )
+			VAR _b = TOPN ( 1, _t, [@r], DESC )
+			RETURN
+			    "From " & FORMAT ( MAXX ( _a, [@r] ), "0%" ) & " of market rent in " & MAXX ( _a, dim_local_authority[la_name] ) & " to " & FORMAT ( MAXX ( _b, [@r] ), "0%" ) & " in " & MAXX ( _b, dim_local_authority[la_name] )
+		displayFolder: 7 Report text
+		lineageTag: 6a875eb0-cff2-5a68-8ec7-68e6ec5a983d
+
+	measure 'Pressure Rank Label' =
+			VAR _s = [Pressure Index 2024/25]
+			VAR _t = FILTER ( ADDCOLUMNS ( ALL ( dim_local_authority[la_name] ), "@s", [Pressure Index 2024/25] ), NOT ISBLANK ( [@s] ) )
+			RETURN
+			    IF (
+			        ISBLANK ( _s ),
+			        "No pressure score: a return was missing in 2024/25",
+			        "Pressure score, 2024/25. Ranked " & COUNTROWS ( FILTER ( _t, [@s] > _s ) ) + 1 & " of " & COUNTROWS ( _t ) & " (1 is highest)"
+			    )
+		displayFolder: 7 Report text
+		lineageTag: 907af7d6-1e78-5583-9c9c-f263552de83b
+
+	measure 'Latest Lettings Year' = LOOKUPVALUE ( dim_date[financial_year], dim_date[date], MAX ( fact_lettings[year_end] ) )
+		displayFolder: 0 Helpers
+		lineageTag: 8a7447fb-b662-5b62-ae27-b3d788519eec
+
+	measure 'Latest Duty Year' = VAR _q = [Latest Homelessness Quarter] RETURN LOOKUPVALUE ( dim_date[financial_year], dim_date[date], _q )
+		displayFolder: 0 Helpers
+		lineageTag: 72ac936e-ca4c-55ae-895f-8876ba334059
+
+	measure 'Label Lettings' = "New social lettings" & IF ( ISBLANK ( [Latest Lettings Year] ), "", " in " & [Latest Lettings Year] )
+		displayFolder: 7 Report text
+		lineageTag: 8f7a7ef7-1624-5ace-a6ba-8e8b3804e97c
+
+	measure 'Label Duty' = "Households owed help" & IF ( ISBLANK ( [Latest Duty Year] ), "", " in " & [Latest Duty Year] )
+		displayFolder: 7 Report text
+		lineageTag: 3dcb9960-b214-52f9-8e6f-457559d33ae5
+
+	measure 'Title Profile Rate' =
+			VAR _r = DIVIDE ( [TA per 1,000 Households], [TA per 1,000 (England)] )
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( _r ), "No figure for the latest quarter", _r >= 1.15, FORMAT ( _r, "0.0" ) & " times the England rate", _r <= 0.85, "Below the England rate", "Close to the England rate" )
+		displayFolder: 7 Report text
+		lineageTag: 41acd11b-cf9c-5f08-9f2c-d2570719fee1
+
+	measure 'Title Profile Lettings' = IF ( ISBLANK ( [New Lettings Latest Year] ), "No lettings recorded", FORMAT ( [New Lettings Latest Year], "#,0" ) & " new social lettings in " & [Latest Lettings Year] )
+		displayFolder: 7 Report text
+		lineageTag: 5d45ede5-4a48-5d39-89d9-626857ea3aed
+
+	measure 'Title Profile Duties' = IF ( ISBLANK ( [Owed a Duty Latest Year] ), "No duties recorded", FORMAT ( [Owed a Duty Latest Year], "#,0" ) & " households owed help in " & [Latest Duty Year] )
+		displayFolder: 7 Report text
+		lineageTag: 0ee5e593-2cec-5c98-ba90-3c9ca74630d5
+
+	measure 'Title Profile Rent' = IF ( ISBLANK ( [Social Rent as % of Market] ), "No market rent is published here", "Social rent is " & FORMAT ( [Social Rent as % of Market], "0%" ) & " of market rent" )
+		displayFolder: 7 Report text
+		lineageTag: fe45c69f-ef02-5ef6-8b64-7ed086b1a0fc
+
+	measure 'Note Profile TA' =
+			VAR _y = [TA Change vs Year Earlier %]
+			RETURN
+			    IF ( ISBLANK ( _y ), "No year-on-year comparison", FORMAT ( ABS ( _y ), "0.0%" ) & IF ( _y >= 0, " more", " fewer" ) & " than a year earlier" )
+		displayFolder: 7 Report text
+		lineageTag: a87bcabd-3dc6-54a9-9314-07168af2abc9
+
+	measure 'Note Profile Homes' = IF ( ISBLANK ( [Re-let Rate %] ), "", FORMAT ( [Re-let Rate %], "0.0%" ) & " were re-let in 2024/25" )
+		displayFolder: 7 Report text
+		lineageTag: 603b66cc-4d94-585c-a3b4-351591dcc47f
+
+	measure 'Footer Pressure' = "Homelessness data: " & [Latest Quarter Label] & ", to match the 2024/25 score. " & SUBSTITUTE ( [Coverage Label], " reported TA", " reported" ) & "."
+		displayFolder: 7 Report text
+		lineageTag: e99067f1-7b28-5931-96b1-36a1b8962f11
+
+	measure 'Footer Supply' = "Lettings and rents: " & [Latest Lettings Year] & ". Social homes: April 2024."
+		displayFolder: 7 Report text
+		lineageTag: e2547f38-da51-54ad-9df2-9fbed21928df
+
+	measure 'Footer Coverage' = "Latest homelessness data: " & [Latest Quarter Label] & ". " & SUBSTITUTE ( [Coverage Label], " reported TA", " reported" ) & "."
+		displayFolder: 7 Report text
+		lineageTag: ca8a0b02-3ed6-582f-b86a-4ac00f23bcff
+
+	measure 'Note Duty' = FORMAT ( [Prevention Share Latest Year], "0%" ) & " were helped before losing their home. The rest were already homeless"
+		displayFolder: 7 Report text
+		lineageTag: a703ec0b-dfc6-5781-89c8-b72ce06fcf2d
+
+	measure 'Note London Share' =
+			VAR _q = [Latest Homelessness Quarter]
+			VAR _l = CALCULATE ( SUM ( fact_homelessness_published[households_area_000] ), REMOVEFILTERS ( dim_region ), dim_region[region_name] = "London", dim_date[date] = _q )
+			VAR _e = CALCULATE ( SUM ( fact_homelessness_published[households_area_000] ), REMOVEFILTERS ( dim_region ), dim_region[is_england_total] = TRUE (), dim_date[date] = _q )
+			RETURN
+			    "London has " & FORMAT ( DIVIDE ( _l, _e ), "0%" ) & " of all households in England"
+		displayFolder: 7 Report text
+		lineageTag: ab885756-91b5-5d16-9476-85c9cae3298b
+
+	measure 'Lettings per 1,000 (England)' = CALCULATE ( [Lettings per 1,000 (Latest Year)], REMOVEFILTERS ( dim_local_authority ), REMOVEFILTERS ( dim_region ) )
+		formatString: 0.0
+		displayFolder: 2 Lettings
+		lineageTag: 3a541498-dc25-5706-a4c9-e060038dccf5
+
+	measure 'Note Pressure TA' = [Selection Label] & ", March 2025. Higher is more pressure"
+		displayFolder: 7 Report text
+		lineageTag: a44579cd-3615-5389-96db-08d071bf5fb1
+
+	measure 'Note Pressure Duty' = [Selection Label] & ", 2024/25. Higher is more pressure"
+		displayFolder: 7 Report text
+		lineageTag: e4e59b28-8c36-50ed-a701-922b1e8e4f35
+
+	measure 'Note Pressure Lettings' = [Selection Label] & ", 2024/25. Lower is more pressure"
+		displayFolder: 7 Report text
+		lineageTag: 9ee33c74-ea3f-5023-b1f2-bf7266bbd679
+
+	measure 'Label TA' = "Households in temporary accommodation, " & FORMAT ( [Latest Homelessness Quarter], "mmm yyyy" )
+		displayFolder: 7 Report text
+		lineageTag: 16d91bc2-39e6-54fc-91bb-d8a4fd0b992a
+
+	measure 'Label Children' = "Children in temporary accommodation, " & FORMAT ( [Latest Homelessness Quarter], "mmm yyyy" )
+		displayFolder: 7 Report text
+		lineageTag: 07daa357-c858-5b39-8c32-d0497e5daef3
+
+	measure 'Label Rate' = "For every 1,000 households, " & FORMAT ( [Latest Homelessness Quarter], "mmm yyyy" )
+		displayFolder: 7 Report text
+		lineageTag: d0e529dc-ac69-5cae-9506-63b9e7a29acd
+
+	measure 'Label Tooltip TA' = "In temporary accommodation, " & FORMAT ( [Latest Homelessness Quarter], "mmm yyyy" )
+		displayFolder: 7 Report text
+		lineageTag: d7645565-cda3-5bc8-94fa-ee23e2f7c23e
+
+	measure 'Label Tooltip Lettings' = "New lettings per 1,000, " & [Latest Lettings Year]
+		displayFolder: 7 Report text
+		lineageTag: 19fb848d-3cd5-5041-9849-290aae2b60be
+
+	/// 1 when all four quarters of the financial year are in the data, so part years aren't charted as full ones
+	measure 'Has Full Year' = INT ( CALCULATE ( DISTINCTCOUNT ( fact_homelessness_published[quarter_end] ), REMOVEFILTERS ( dim_region ) ) = 4 )
+		formatString: 0
+		displayFolder: 0 Helpers
+		lineageTag: 351f1d95-ec45-5e12-9687-0b12bc92a953
+
+	measure 'Subtitle Profile Rate' = "Households in temporary accommodation per 1,000, " & [Latest Quarter Label]
+		displayFolder: 7 Report text
+		lineageTag: 42323af1-1f31-52ba-a9a7-d94468a41a1e
+
 	partition _Measures = m
 		mode: import
 		source =

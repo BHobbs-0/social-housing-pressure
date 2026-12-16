@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "c4d5e6f708192a3b4c5d",
-  "displayName": "Pressure by council",
+  "displayName": "Pressure",
   "displayOption": "FitToPage",
   "height": 1080,
   "width": 1920,
@@ -61,6 +61,5 @@
         }
       }
     ]
-  },
-  "visibility": "HiddenInViewMode"
+  }
 }

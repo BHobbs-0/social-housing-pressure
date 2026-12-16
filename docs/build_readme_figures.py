@@ -32,11 +32,16 @@ CSS = """
 html, body { background: transparent; }
 body { font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif; line-height: 1.35; color: var(--text);
   width: var(--w); -webkit-font-smoothing: antialiased; }
-.light { --text: #232029; --muted: #5F5A69; --panel: #EBE9EF; --card: #FFFFFF; --line: #DAD6E0; --track: #EAE7EE;
-  --accent: #E2B42E; --accent-text: #7A5800; --ink: #2B2833; --edge: transparent; --bar: #55506A; }
-.dark { --text: #F3F2F5; --muted: #ABA6B5; --panel: #16141B; --card: #211E28; --line: #3B3745; --track: #3B3746;
-  --accent: #EBC650; --accent-text: #F2D571; --ink: #363142; --edge: #2C2836; --bar: #8F89A3; }
-.panel { background: var(--panel); border: 1px solid var(--edge); border-radius: 24px; padding: 16px; display: grid; gap: 14px; }
+/* The same colours as the Power BI report: amber for London, lilac for everywhere else. */
+.light { --text: #1F1A2E; --muted: #5F5A6E; --card: #FFFFFF; --line: #DAD5EA; --track: #E9E6F4; --edge: transparent;
+  --accent: #E58A12; --accent-2: #FFC457; --accent-text: #8A4F00; --bar: #8E82C9; --bar-2: #B9B0E6;
+  --panel: radial-gradient(70% 90% at 0 0, #FCE7C4, transparent), radial-gradient(70% 100% at 100% 100%, #CFC7F4, transparent), #EFEDF8;
+  --ink: linear-gradient(160deg, #231A3D, #55409A); }
+.dark { --text: #F4F2FA; --muted: #B0A9C4; --card: #211B33; --line: #3D3555; --track: #352D4D; --edge: #2E2644;
+  --accent: #F0A02E; --accent-2: #FFCF73; --accent-text: #FFC457; --bar: #8E82C9; --bar-2: #B9B0E6;
+  --panel: radial-gradient(60% 80% at 0 0, #35261F, transparent), radial-gradient(70% 100% at 100% 100%, #2C2250, transparent), #151022;
+  --ink: linear-gradient(160deg, #33265E, #5D47A8); }
+.panel { background: var(--panel); background-origin: border-box; border: 1px solid var(--edge); border-radius: 24px; padding: 16px; display: grid; gap: 14px; }
 .card { background: var(--card); border-radius: 18px; padding: 22px 24px; }
 .ink { background: var(--ink); color: #FFFFFF; }
 h1, p, .sub { text-wrap: pretty; }
@@ -44,7 +49,7 @@ h2 { text-wrap: balance; }
 h2 { font-size: 19px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; }
 .sub { font-size: 14px; color: var(--muted); margin-top: 4px; }
 .note { font-size: 13.5px; color: var(--muted); margin-top: 18px; }
-.ink .sub, .ink .note { color: #CDC8D6; }
+.ink .sub, .ink .note { color: #D5CFEA; }
 
 .hero { grid-template-columns: 1fr 400px; padding: 16px 16px 16px 36px; gap: 32px; }
 .hero .copy { display: flex; flex-direction: column; padding: 20px 0 14px; }
@@ -58,16 +63,16 @@ h2 { font-size: 19px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2
 .share .g { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 15px; font-weight: 500; }
 .share b { font-size: 36px; letter-spacing: -.04em; line-height: 1.1; }
 .share .t { display: flex; height: 44px; border-radius: 12px; overflow: hidden; background: rgba(255,255,255,.16); margin-top: 8px; }
-.share .f { background: #EBC650; }
+.share .f { background: linear-gradient(90deg, #E58A12, #FFC457); border-radius: 12px; }
 
 .two { grid-template-columns: 1.5fr 1fr; }
 .side { grid-template-columns: 1fr 1.25fr; }
 .ways { display: grid; gap: 16px; margin-top: 20px; }
 .ways .g { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 15px; font-weight: 500; }
 .ways b { font-size: 25px; letter-spacing: -.03em; }
-.ways .t { height: 10px; border-radius: 5px; margin-top: 5px; }
-.ways .f { height: 100%; border-radius: 5px; background: #A8A2B8; }
-.ways .hl .f { background: #EBC650; }
+.ways .t { height: 10px; border-radius: 5px; margin-top: 5px; background: rgba(255,255,255,.14); }
+.ways .f { height: 100%; border-radius: 5px; background: linear-gradient(90deg, #A79BE0, #D6D0F5); }
+.ways .hl .f { background: linear-gradient(90deg, #E58A12, #FFC457); }
 
 .trend { display: grid; grid-template-columns: 1fr 128px; margin-top: 18px; }
 .trend .plot { position: relative; height: 210px; border-bottom: 1px solid var(--line); }
@@ -83,22 +88,24 @@ h2 { font-size: 19px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2
 .grid .r { display: grid; grid-template-columns: 174px 1fr 1fr; gap: 12px; align-items: center; font-size: 14.5px; }
 .grid .h { font-size: 13.5px; color: var(--muted); align-items: end; line-height: 1.25; }
 .cell { display: grid; grid-template-columns: 1fr 42px; gap: 8px; align-items: center; }
-.cell .f { height: 15px; border-radius: 5px; background: var(--bar); }
+.cell .t { height: 12px; border-radius: 6px; background: var(--track); }
+.cell .f { height: 100%; border-radius: 6px; background: linear-gradient(90deg, var(--bar), var(--bar-2)); }
 .cell b { text-align: right; }
-.london .f { background: var(--accent); }
+.london .f { background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
 .london > span { font-weight: 700; }
 
 .cols { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 3px; align-items: end; height: 236px; margin-top: 42px; }
-.cols i { display: block; border-radius: 3px 3px 0 0; background: #8D86A0; position: relative; }
-.cols i.hl { background: #F3F2F5; }
+.cols i { display: block; border-radius: 3px 3px 0 0; background: linear-gradient(#A79BE0, #8073C4); position: relative; }
+.cols i.hl { background: #FFFFFF; }
 .cols em { position: absolute; bottom: calc(100% + 5px); font-style: normal; font-size: 14px; font-weight: 700; white-space: nowrap; left: 50%; transform: translateX(-50%); }
 .cols i:last-child em { left: auto; right: 0; transform: none; }
-.years { display: flex; justify-content: space-between; font-size: 13.5px; color: #CDC8D6; border-top: 1px solid rgba(255,255,255,.2); padding-top: 6px; }
+.years { display: flex; justify-content: space-between; font-size: 13.5px; color: #D5CFEA; border-top: 1px solid rgba(255,255,255,.2); padding-top: 6px; }
 
 .rank { display: grid; gap: 8px; margin-top: 18px; }
 .rank .r { display: grid; grid-template-columns: 128px 1fr 30px; gap: 12px; align-items: center; font-size: 15px; }
-.rank .f { height: 16px; border-radius: 5px; background: var(--accent); }
-.rank .out .f { background: var(--bar); }
+.rank .t { height: 12px; border-radius: 6px; background: var(--track); }
+.rank .f { height: 100%; border-radius: 6px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+.rank .out .f { background: linear-gradient(90deg, var(--bar), var(--bar-2)); }
 .rank .out span { font-weight: 700; }
 .rank b { text-align: right; }
 .legend { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 14px; color: var(--muted); margin-top: 10px; }
@@ -210,8 +217,8 @@ def supply() -> str:
     g["rate"] = g["relets"] / g["social_stock_1_april"] * 100
     rows = "".join(
         f'<div class="r {"london" if name == "London" else ""}"><span>{name}</span>'
-        f'<div class="cell"><div class="f" style="width:{r["homes"] / g["homes"].max() * 100:.0f}%"></div><b>{r["homes"]:.0f}</b></div>'
-        f'<div class="cell"><div class="f" style="width:{r["rate"] / g["rate"].max() * 100:.0f}%"></div><b>{r["rate"]:.1f}%</b></div></div>'
+        f'<div class="cell"><div class="t"><div class="f" style="width:{r["homes"] / g["homes"].max() * 100:.0f}%"></div></div><b>{r["homes"]:.0f}</b></div>'
+        f'<div class="cell"><div class="t"><div class="f" style="width:{r["rate"] / g["rate"].max() * 100:.0f}%"></div></div><b>{r["rate"]:.1f}%</b></div></div>'
         for name, r in g.sort_values("homes", ascending=False).iterrows()
     )
     years = load("fact_lettings").groupby("year_end")["lettings"].sum()
@@ -294,7 +301,7 @@ def render(app: str, html: str, theme: str, size: str, out: Path) -> None:
         image = wait_for_image(shot)
         image = image.crop(image.getbbox())
         assert image.width == 2 * WIDTH[size], f"{out.name} is {image.width}px wide, expected {2 * WIDTH[size]}"
-        image.quantize(256, method=Image.Quantize.FASTOCTREE).save(out, optimize=True)
+        image.save(out, optimize=True)  # full colour, so the soft backgrounds stay smooth
         print(f"{out.relative_to(ROOT)}  {image.width}x{image.height}  {out.stat().st_size / 1024:.0f} KB")
 
 

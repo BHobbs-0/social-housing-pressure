@@ -2,6 +2,30 @@
 
 All tables are in `data/processed/`. Codes are ONS GSS codes on April 2024 local authority boundaries (296 councils). Money is pounds per week.
 
+## How the tables fit together
+
+```mermaid
+erDiagram
+    dim_region ||--o{ dim_local_authority : "region_code"
+    dim_region ||--o{ fact_homelessness_published : "region_code"
+    dim_local_authority ||--o{ fact_homelessness : "la_code"
+    dim_local_authority ||--o{ fact_lettings : "la_code"
+    dim_local_authority ||--o{ fact_prp_stock : "la_code"
+    dim_local_authority ||--o{ fact_relets_2025 : "la_code"
+    dim_date ||--o{ fact_homelessness : "quarter_end"
+    dim_date ||--o{ fact_homelessness_published : "quarter_end"
+    dim_date ||--o{ fact_lettings : "year_end"
+    dim_date ||--o{ fact_prp_stock : "as_at"
+```
+
+| Table | Grain | Coverage |
+|---|---|---|
+| fact_homelessness | council x quarter | Jul to Sep 2019 to Jan to Mar 2026 |
+| fact_homelessness_published | England or region x quarter | same |
+| fact_lettings | council x year x rent, needs and provider type | 2009/10 to 2024/25 |
+| fact_prp_stock | council x year (31 March) | 2015 to 2025 |
+| fact_relets_2025 | council | 2024/25 |
+
 ## Dimensions
 
 ### dim_local_authority (296 rows, one per council)
@@ -13,7 +37,7 @@ All tables are in `data/processed/`. Codes are ONS GSS codes on April 2024 local
 | region_code, region_name | Region the council sits in (relate via `region_code`; slice with `dim_region`) |
 | la_type | Unitary authority, District council, Metropolitan borough or London borough |
 | is_london | True for the 33 London boroughs (incl. City of London) |
-| households_000_latest | Households in the area, thousands, from the latest homelessness release (used as the denominator for supply rates) |
+| households_000_latest | Households in the area, thousands, from the latest homelessness release (used as the denominator for supply rates and council homelessness duty rates) |
 | map_location | `"<name>, England, United Kingdom"` for map visuals |
 
 ### dim_region (10 rows)

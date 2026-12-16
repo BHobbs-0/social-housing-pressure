@@ -61,5 +61,134 @@
         }
       }
     ]
-  }
+  },
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#EFEDF8'"
+                  }
+                }
+              }
+            }
+          },
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'bg_pressure.svg'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "bg_pressure.svg"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Fit'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#EFEDF8'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "c4d5e6f7v30",
+      "target": "c4d5e6f7v14",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c4d5e6f7v30",
+      "target": "c4d5e6f7v15",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c4d5e6f7v30",
+      "target": "c4d5e6f7v16",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c4d5e6f7v30",
+      "target": "c4d5e6f7v17",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c4d5e6f7v32",
+      "target": "c4d5e6f7v14",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c4d5e6f7v32",
+      "target": "c4d5e6f7v15",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c4d5e6f7v32",
+      "target": "c4d5e6f7v16",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c4d5e6f7v32",
+      "target": "c4d5e6f7v17",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c4d5e6f7v32",
+      "target": "c4d5e6f7v33",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c4d5e6f7v32",
+      "target": "c4d5e6f7v34",
+      "type": "NoFilter"
+    }
+  ]
 }

@@ -5,20 +5,117 @@
   "displayOption": "FitToPage",
   "height": 1080,
   "width": 1920,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#EFEDF8'"
+                  }
+                }
+              }
+            }
+          },
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'bg_homelessness.svg'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "bg_homelessness.svg"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Fit'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#EFEDF8'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
   "visualInteractions": [
     {
-      "source": "a2b3c4d5v14",
-      "target": "a2b3c4d5v33",
+      "source": "a2b3c4d5v12",
+      "target": "a2b3c4d5v31",
       "type": "NoFilter"
     },
     {
-      "source": "a2b3c4d5v13",
-      "target": "a2b3c4d5v33",
+      "source": "a2b3c4d5v11",
+      "target": "a2b3c4d5v31",
       "type": "NoFilter"
     },
     {
-      "source": "a2b3c4d5v13",
+      "source": "a2b3c4d5v11",
+      "target": "a2b3c4d5v32",
+      "type": "NoFilter"
+    },
+    {
+      "source": "a2b3c4d5v33",
       "target": "a2b3c4d5v34",
+      "type": "NoFilter"
+    },
+    {
+      "source": "a2b3c4d5v33",
+      "target": "a2b3c4d5v35",
+      "type": "NoFilter"
+    },
+    {
+      "source": "a2b3c4d5v36",
+      "target": "a2b3c4d5v37",
+      "type": "NoFilter"
+    },
+    {
+      "source": "a2b3c4d5v36",
+      "target": "a2b3c4d5v38",
       "type": "NoFilter"
     }
   ]

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "b8c9d0e1v11",
   "position": {
-    "x": 26,
+    "x": 1096,
     "y": 1046,
     "z": 11000,
     "height": 22,
-    "width": 1300,
+    "width": 799,
     "tabOrder": 11000
   },
   "visual": {
@@ -19,14 +19,15 @@
               {
                 "textRuns": [
                   {
-                    "value": "Sources: MHCLG and the Regulator of Social Housing, Open Government Licence v3.0",
+                    "value": "Homelessness: to March 2026. Lettings and rents: 2024/25. Social homes: April 2024.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9pt",
-                      "color": "#77727F"
+                      "color": "#645E77"
                     }
                   }
-                ]
+                ],
+                "horizontalTextAlignment": "right"
               }
             ]
           }

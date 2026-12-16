@@ -5,85 +5,232 @@
   "displayOption": "FitToPage",
   "height": 1080,
   "width": 1920,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#EFEDF8'"
+                  }
+                }
+              }
+            }
+          },
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'bg_overview.svg'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "bg_overview.svg"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Fit'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#EFEDF8'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
   "visualInteractions": [
     {
-      "source": "241a5d7av39",
-      "target": "241a5d7av42",
-      "type": "NoFilter"
-    },
-    {
-      "source": "241a5d7av39",
-      "target": "241a5d7av43",
-      "type": "NoFilter"
-    },
-    {
-      "source": "241a5d7av39",
-      "target": "241a5d7av44",
-      "type": "NoFilter"
-    },
-    {
-      "source": "241a5d7av39",
-      "target": "241a5d7av45",
-      "type": "NoFilter"
-    },
-    {
-      "source": "241a5d7av14",
-      "target": "241a5d7av42",
-      "type": "NoFilter"
-    },
-    {
-      "source": "241a5d7av14",
-      "target": "241a5d7av43",
-      "type": "NoFilter"
-    },
-    {
-      "source": "241a5d7av14",
-      "target": "241a5d7av44",
-      "type": "NoFilter"
-    },
-    {
-      "source": "241a5d7av13",
+      "source": "241a5d7av34",
       "target": "241a5d7av41",
       "type": "NoFilter"
     },
     {
-      "source": "241a5d7av39",
-      "target": "241a5d7av37",
+      "source": "241a5d7av34",
+      "target": "241a5d7av44",
+      "type": "NoFilter"
+    },
+    {
+      "source": "241a5d7av34",
+      "target": "241a5d7av47",
+      "type": "NoFilter"
+    },
+    {
+      "source": "241a5d7av34",
+      "target": "241a5d7av50",
+      "type": "NoFilter"
+    },
+    {
+      "source": "241a5d7av12",
+      "target": "241a5d7av41",
+      "type": "NoFilter"
+    },
+    {
+      "source": "241a5d7av12",
+      "target": "241a5d7av44",
+      "type": "NoFilter"
+    },
+    {
+      "source": "241a5d7av12",
+      "target": "241a5d7av47",
+      "type": "NoFilter"
+    },
+    {
+      "source": "241a5d7av11",
+      "target": "241a5d7av40",
+      "type": "NoFilter"
+    },
+    {
+      "source": "241a5d7av34",
+      "target": "241a5d7av42",
+      "type": "NoFilter"
+    },
+    {
+      "source": "241a5d7av34",
+      "target": "241a5d7av43",
+      "type": "NoFilter"
+    },
+    {
+      "source": "241a5d7av34",
+      "target": "241a5d7av45",
+      "type": "NoFilter"
+    },
+    {
+      "source": "241a5d7av34",
+      "target": "241a5d7av46",
+      "type": "NoFilter"
+    },
+    {
+      "source": "241a5d7av34",
+      "target": "241a5d7av48",
+      "type": "NoFilter"
+    },
+    {
+      "source": "241a5d7av34",
+      "target": "241a5d7av49",
+      "type": "NoFilter"
+    },
+    {
+      "source": "241a5d7av34",
+      "target": "241a5d7av51",
+      "type": "NoFilter"
+    },
+    {
+      "source": "241a5d7av34",
+      "target": "241a5d7av52",
+      "type": "NoFilter"
+    },
+    {
+      "source": "241a5d7av12",
+      "target": "241a5d7av42",
+      "type": "NoFilter"
+    },
+    {
+      "source": "241a5d7av12",
+      "target": "241a5d7av43",
+      "type": "NoFilter"
+    },
+    {
+      "source": "241a5d7av12",
+      "target": "241a5d7av45",
+      "type": "NoFilter"
+    },
+    {
+      "source": "241a5d7av12",
+      "target": "241a5d7av46",
+      "type": "NoFilter"
+    },
+    {
+      "source": "241a5d7av12",
+      "target": "241a5d7av48",
+      "type": "NoFilter"
+    },
+    {
+      "source": "241a5d7av12",
+      "target": "241a5d7av49",
       "type": "NoFilter"
     },
     {
       "source": "241a5d7av41",
-      "target": "241a5d7av37",
+      "target": "241a5d7av42",
       "type": "NoFilter"
     },
     {
-      "source": "241a5d7av42",
-      "target": "241a5d7av37",
-      "type": "NoFilter"
-    },
-    {
-      "source": "241a5d7av43",
-      "target": "241a5d7av37",
+      "source": "241a5d7av41",
+      "target": "241a5d7av43",
       "type": "NoFilter"
     },
     {
       "source": "241a5d7av44",
-      "target": "241a5d7av37",
+      "target": "241a5d7av45",
       "type": "NoFilter"
     },
     {
-      "source": "241a5d7av45",
-      "target": "241a5d7av37",
+      "source": "241a5d7av44",
+      "target": "241a5d7av46",
       "type": "NoFilter"
     },
     {
-      "source": "241a5d7av14",
-      "target": "241a5d7av37",
+      "source": "241a5d7av47",
+      "target": "241a5d7av48",
       "type": "NoFilter"
     },
     {
-      "source": "241a5d7av13",
-      "target": "241a5d7av37",
+      "source": "241a5d7av47",
+      "target": "241a5d7av49",
+      "type": "NoFilter"
+    },
+    {
+      "source": "241a5d7av50",
+      "target": "241a5d7av51",
+      "type": "NoFilter"
+    },
+    {
+      "source": "241a5d7av50",
+      "target": "241a5d7av52",
       "type": "NoFilter"
     }
   ]

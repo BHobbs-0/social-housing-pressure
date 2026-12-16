@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "a2b3c4d5v28",
   "position": {
-    "x": 1061,
-    "y": 282,
+    "x": 1497,
+    "y": 219,
     "z": 28000,
-    "height": 40,
-    "width": 373,
+    "height": 56,
+    "width": 212,
     "tabOrder": 28000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Note Rate"
+                  "Property": "London Share of TA %"
                 }
               },
-              "queryRef": "_Measures.Note Rate",
-              "nativeQueryRef": "Note Rate"
+              "queryRef": "_Measures.London Share of TA %",
+              "nativeQueryRef": "London Share of TA %"
             }
           ]
         }
@@ -47,7 +47,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "31D"
                 }
               }
             },
@@ -56,7 +56,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#5E5A68'"
+                      "Value": "'#1F1A2E'"
                     }
                   }
                 }
@@ -65,7 +65,7 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Segoe UI'"
+                  "Value": "'Segoe UI Semibold'"
                 }
               }
             },
@@ -79,7 +79,7 @@
             "textWrap": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },

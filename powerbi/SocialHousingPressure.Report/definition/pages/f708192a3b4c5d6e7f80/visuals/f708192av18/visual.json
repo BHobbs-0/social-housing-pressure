@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "f708192av18",
   "position": {
-    "x": 50,
-    "y": 634,
+    "x": 962,
+    "y": 688,
     "z": 18000,
-    "height": 30,
-    "width": 700,
+    "height": 100,
+    "width": 400,
     "tabOrder": 18000
   },
   "visual": {
@@ -19,11 +19,23 @@
               {
                 "textRuns": [
                   {
-                    "value": "What the words mean",
+                    "value": "New social letting",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "15pt",
-                      "color": "#1E1B26"
+                      "fontSize": "12pt",
+                      "color": "#1F1A2E"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "A social or affordable home let to a new tenant, whether newly built or let before.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11.5pt",
+                      "color": "#5E5A68"
                     }
                   }
                 ]

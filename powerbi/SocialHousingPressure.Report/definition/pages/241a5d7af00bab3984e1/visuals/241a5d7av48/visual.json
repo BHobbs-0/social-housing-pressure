@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
-  "name": "f708192av32",
+  "name": "241a5d7av48",
   "position": {
-    "x": 1464,
-    "y": 876,
-    "z": 32000,
-    "height": 150,
-    "width": 370,
-    "tabOrder": 32000
+    "x": 1114,
+    "y": 738,
+    "z": 48000,
+    "height": 28,
+    "width": 347,
+    "tabOrder": 48000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,35 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Model",
+                    "value": "Few London homes are re-let",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "14pt",
-                      "color": "#FFFFFF"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "4pt",
-                      "color": "#5E5A68"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Shared date, region and council tables in Power BI, with 120 DAX measures behind the figures.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "12pt",
-                      "color": "#C6C1D0"
+                      "color": "#1F1A2E"
                     }
                   }
                 ]

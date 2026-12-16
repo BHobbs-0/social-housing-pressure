@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "241a5d7av07",
   "position": {
-    "x": 1117,
-    "y": 31,
+    "x": 1752,
+    "y": 32,
     "z": 7000,
-    "height": 38,
-    "width": 150,
+    "height": 36,
+    "width": 130,
     "tabOrder": 7000
   },
   "visual": {
@@ -19,6 +19,32 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "outline": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "shape": [
+        {
+          "properties": {
+            "tileShape": {
+              "expr": {
+                "Literal": {
+                  "Value": "'pill'"
                 }
               }
             }
@@ -42,7 +68,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Council profile'"
+                  "Value": "'Clear filters'"
                 }
               }
             },
@@ -51,7 +77,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#5E5A68'"
+                      "Value": "'#1F1A2E'"
                     }
                   }
                 }
@@ -60,7 +86,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "10D"
                 }
               }
             },
@@ -88,6 +114,24 @@
           },
           "selector": {
             "id": "default"
+          }
+        },
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1F1A2E'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "hover"
           }
         }
       ],
@@ -135,7 +179,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#EFEDE8'"
+                      "Value": "'#EDE9F9'"
                     }
                   }
                 }
@@ -151,39 +195,6 @@
           },
           "selector": {
             "id": "hover"
-          }
-        }
-      ],
-      "outline": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "shape": [
-        {
-          "properties": {
-            "tileShape": {
-              "expr": {
-                "Literal": {
-                  "Value": "'rectangleRounded'"
-                }
-              }
-            },
-            "roundEdge": {
-              "expr": {
-                "Literal": {
-                  "Value": "12L"
-                }
-              }
-            }
           }
         }
       ]
@@ -288,14 +299,7 @@
             "type": {
               "expr": {
                 "Literal": {
-                  "Value": "'PageNavigation'"
-                }
-              }
-            },
-            "navigationSection": {
-              "expr": {
-                "Literal": {
-                  "Value": "'a7b8c9d0e1f2a3b4c5d6'"
+                  "Value": "'ClearAllSlicers'"
                 }
               }
             }
@@ -308,7 +312,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Council profile'"
+                  "Value": "'Clear filters'"
                 }
               }
             }

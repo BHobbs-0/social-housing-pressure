@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "f708192av19",
   "position": {
-    "x": 50,
-    "y": 680,
+    "x": 1418,
+    "y": 688,
     "z": 19000,
-    "height": 104,
+    "height": 100,
     "width": 400,
     "tabOrder": 19000
   },
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Temporary accommodation",
+                    "value": "Re-let",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "12.5pt",
-                      "color": "#1E1B26"
+                      "fontSize": "12pt",
+                      "color": "#1F1A2E"
                     }
                   }
                 ]
@@ -31,10 +31,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Somewhere to live, arranged by the council, while a homeless household waits for a settled home.",
+                    "value": "An existing social home let again after the last tenant leaves.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "12.5pt",
+                      "fontSize": "11.5pt",
                       "color": "#5E5A68"
                     }
                   }

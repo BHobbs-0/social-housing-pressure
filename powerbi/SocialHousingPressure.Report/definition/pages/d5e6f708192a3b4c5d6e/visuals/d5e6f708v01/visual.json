@@ -3,9 +3,9 @@
   "name": "d5e6f708v01",
   "position": {
     "x": 18,
-    "y": 13,
+    "y": 44,
     "z": 1000,
-    "height": 30,
+    "height": 22,
     "width": 240,
     "tabOrder": 1000
   },
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Selection Label"
+                  "Property": "Council Context Label"
                 }
               },
-              "queryRef": "_Measures.Selection Label",
-              "nativeQueryRef": "Selection Label"
+              "queryRef": "_Measures.Council Context Label",
+              "nativeQueryRef": "Council Context Label"
             }
           ]
         }
@@ -47,7 +47,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "15D"
+                  "Value": "9D"
                 }
               }
             },
@@ -56,7 +56,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#DAD3EE'"
                     }
                   }
                 }
@@ -65,7 +65,7 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Segoe UI Semibold'"
+                  "Value": "'Segoe UI'"
                 }
               }
             },
@@ -79,7 +79,7 @@
             "textWrap": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },

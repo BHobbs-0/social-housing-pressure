@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "241a5d7av23",
   "position": {
-    "x": 624,
-    "y": 220,
+    "x": 1061,
+    "y": 192,
     "z": 23000,
-    "height": 56,
-    "width": 373,
+    "height": 24,
+    "width": 381,
     "tabOrder": 23000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Children in TA"
+                  "Property": "Label Lettings"
                 }
               },
-              "queryRef": "_Measures.Children in TA",
-              "nativeQueryRef": "Children in TA"
+              "queryRef": "_Measures.Label Lettings",
+              "nativeQueryRef": "Label Lettings"
             }
           ]
         }
@@ -47,7 +47,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "30D"
+                  "Value": "11D"
                 }
               }
             },
@@ -56,7 +56,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1E1B26'"
+                      "Value": "'#5C566E'"
                     }
                   }
                 }
@@ -65,7 +65,7 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Segoe UI Semibold'"
+                  "Value": "'Segoe UI'"
                 }
               }
             },

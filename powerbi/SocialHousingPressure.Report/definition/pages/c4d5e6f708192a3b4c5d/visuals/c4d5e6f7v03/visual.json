@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "c4d5e6f7v03",
   "position": {
-    "x": 563,
+    "x": 833,
     "y": 31,
     "z": 3000,
     "height": 38,
-    "width": 112,
+    "width": 110,
     "tabOrder": 3000
   },
   "visual": {
@@ -19,6 +19,32 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "outline": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "shape": [
+        {
+          "properties": {
+            "tileShape": {
+              "expr": {
+                "Literal": {
+                  "Value": "'pill'"
                 }
               }
             }
@@ -42,7 +68,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Overview'"
+                  "Value": "'Pressure'"
                 }
               }
             },
@@ -51,7 +77,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#5E5A68'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }
@@ -135,7 +161,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#EFEDE8'"
+                      "Value": "'#231A3D'"
                     }
                   }
                 }
@@ -144,46 +170,13 @@
             "transparency": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "35D"
                 }
               }
             }
           },
           "selector": {
             "id": "hover"
-          }
-        }
-      ],
-      "outline": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "shape": [
-        {
-          "properties": {
-            "tileShape": {
-              "expr": {
-                "Literal": {
-                  "Value": "'rectangleRounded'"
-                }
-              }
-            },
-            "roundEdge": {
-              "expr": {
-                "Literal": {
-                  "Value": "12L"
-                }
-              }
-            }
           }
         }
       ]
@@ -295,7 +288,7 @@
             "navigationSection": {
               "expr": {
                 "Literal": {
-                  "Value": "'241a5d7af00bab3984e1'"
+                  "Value": "'c4d5e6f708192a3b4c5d'"
                 }
               }
             }
@@ -308,7 +301,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Overview'"
+                  "Value": "'Pressure'"
                 }
               }
             }

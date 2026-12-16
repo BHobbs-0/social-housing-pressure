@@ -77,8 +77,43 @@
           "type": "CustomTheme"
         },
         {
-          "name": "ico_brand.svg",
-          "path": "ico_brand.svg",
+          "name": "bg_council_detail.svg",
+          "path": "bg_council_detail.svg",
+          "type": "Image"
+        },
+        {
+          "name": "bg_council_profile.svg",
+          "path": "bg_council_profile.svg",
+          "type": "Image"
+        },
+        {
+          "name": "bg_council_tooltip.svg",
+          "path": "bg_council_tooltip.svg",
+          "type": "Image"
+        },
+        {
+          "name": "bg_homelessness.svg",
+          "path": "bg_homelessness.svg",
+          "type": "Image"
+        },
+        {
+          "name": "bg_notes.svg",
+          "path": "bg_notes.svg",
+          "type": "Image"
+        },
+        {
+          "name": "bg_overview.svg",
+          "path": "bg_overview.svg",
+          "type": "Image"
+        },
+        {
+          "name": "bg_pressure.svg",
+          "path": "bg_pressure.svg",
+          "type": "Image"
+        },
+        {
+          "name": "bg_supply_and_rents.svg",
+          "path": "bg_supply_and_rents.svg",
           "type": "Image"
         },
         {

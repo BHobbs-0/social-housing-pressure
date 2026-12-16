@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
-  "name": "f708192av31",
+  "name": "a2b3c4d5v38",
   "position": {
-    "x": 1418,
-    "y": 872,
-    "z": 31000,
-    "height": 50,
-    "width": 60,
-    "tabOrder": 31000
+    "x": 1228,
+    "y": 745,
+    "z": 38000,
+    "height": 22,
+    "width": 644,
+    "tabOrder": 38000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "4",
+                    "value": "Households in temporary accommodation. London is in amber",
                     "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "28pt",
-                      "color": "#EBBB4E"
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "10pt",
+                      "color": "#5E5A68"
                     }
                   }
                 ]

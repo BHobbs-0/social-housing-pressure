@@ -3,10 +3,10 @@
   "name": "b8c9d0e1v14",
   "position": {
     "x": 48,
-    "y": 194,
+    "y": 276,
     "z": 14000,
-    "height": 24,
-    "width": 400,
+    "height": 54,
+    "width": 370,
     "tabOrder": 14000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Council Context Label"
+                  "Property": "Pressure Rank Label"
                 }
               },
-              "queryRef": "_Measures.Council Context Label",
-              "nativeQueryRef": "Council Context Label"
+              "queryRef": "_Measures.Pressure Rank Label",
+              "nativeQueryRef": "Pressure Rank Label"
             }
           ]
         }
@@ -56,7 +56,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#C6C1D0'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }

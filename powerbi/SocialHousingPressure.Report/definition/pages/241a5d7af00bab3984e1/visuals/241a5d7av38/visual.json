@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "241a5d7av38",
   "position": {
-    "x": 417,
-    "y": 924,
+    "x": 60,
+    "y": 569,
     "z": 38000,
-    "height": 24,
-    "width": 120,
+    "height": 48,
+    "width": 166,
     "tabOrder": 38000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Map London Label"
+                  "Property": "Map Callout Note"
                 }
               },
-              "queryRef": "_Measures.Map London Label",
-              "nativeQueryRef": "Map London Label"
+              "queryRef": "_Measures.Map Callout Note",
+              "nativeQueryRef": "Map Callout Note"
             }
           ]
         }
@@ -47,7 +47,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "9.5D"
                 }
               }
             },
@@ -56,7 +56,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1E1B26'"
+                      "Value": "'#5E5A68'"
                     }
                   }
                 }
@@ -65,21 +65,21 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Segoe UI Semibold'"
+                  "Value": "'Segoe UI'"
                 }
               }
             },
             "horizontalAlignment": {
               "expr": {
                 "Literal": {
-                  "Value": "'center'"
+                  "Value": "'left'"
                 }
               }
             },
             "textWrap": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },

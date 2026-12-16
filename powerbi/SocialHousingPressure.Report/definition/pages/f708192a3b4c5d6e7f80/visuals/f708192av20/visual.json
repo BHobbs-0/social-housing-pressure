@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "f708192av20",
   "position": {
-    "x": 506,
-    "y": 680,
+    "x": 50,
+    "y": 826,
     "z": 20000,
-    "height": 104,
-    "width": 400,
+    "height": 30,
+    "width": 700,
     "tabOrder": 20000
   },
   "visual": {
@@ -19,23 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Owed help",
+                    "value": "How it's built",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "12.5pt",
-                      "color": "#1E1B26"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "The council has accepted a legal duty to prevent or end a household's homelessness.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "12.5pt",
-                      "color": "#5E5A68"
+                      "fontSize": "15pt",
+                      "color": "#FFFFFF"
                     }
                   }
                 ]

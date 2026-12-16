@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "241a5d7av32",
   "position": {
-    "x": 1498,
-    "y": 282,
+    "x": 48,
+    "y": 389,
     "z": 32000,
-    "height": 40,
-    "width": 374,
+    "height": 22,
+    "width": 592,
     "tabOrder": 32000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Note Rent"
+                  "Property": "Map Subtitle"
                 }
               },
-              "queryRef": "_Measures.Note Rent",
-              "nativeQueryRef": "Note Rent"
+              "queryRef": "_Measures.Map Subtitle",
+              "nativeQueryRef": "Map Subtitle"
             }
           ]
         }
@@ -47,7 +47,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "10D"
                 }
               }
             },
@@ -79,7 +79,7 @@
             "textWrap": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },

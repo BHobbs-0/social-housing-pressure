@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
-  "name": "f708192av29",
+  "name": "241a5d7av49",
   "position": {
-    "x": 962,
-    "y": 872,
-    "z": 29000,
-    "height": 50,
-    "width": 60,
-    "tabOrder": 29000
+    "x": 1114,
+    "y": 765,
+    "z": 49000,
+    "height": 22,
+    "width": 347,
+    "tabOrder": 49000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "3",
+                    "value": "Share of social homes re-let in 2024/25",
                     "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "28pt",
-                      "color": "#EBBB4E"
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "10pt",
+                      "color": "#5E5A68"
                     }
                   }
                 ]

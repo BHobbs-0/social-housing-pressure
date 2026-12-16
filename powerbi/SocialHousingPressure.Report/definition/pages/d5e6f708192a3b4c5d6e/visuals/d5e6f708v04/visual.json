@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "d5e6f708v04",
   "position": {
-    "x": 272,
-    "y": 28,
+    "x": 18,
+    "y": 92,
     "z": 4000,
-    "height": 44,
-    "width": 72,
+    "height": 24,
+    "width": 240,
     "tabOrder": 4000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Pressure Index 2024/25"
+                  "Property": "Label Tooltip TA"
                 }
               },
-              "queryRef": "_Measures.Pressure Index 2024/25",
-              "nativeQueryRef": "Pressure Index 2024/25"
+              "queryRef": "_Measures.Label Tooltip TA",
+              "nativeQueryRef": "Label Tooltip TA"
             }
           ]
         }
@@ -47,7 +47,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "24D"
+                  "Value": "10D"
                 }
               }
             },
@@ -56,7 +56,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#EBBB4E'"
+                      "Value": "'#5E5A68'"
                     }
                   }
                 }
@@ -65,14 +65,14 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Segoe UI Semibold'"
+                  "Value": "'Segoe UI'"
                 }
               }
             },
             "horizontalAlignment": {
               "expr": {
                 "Literal": {
-                  "Value": "'right'"
+                  "Value": "'left'"
                 }
               }
             },

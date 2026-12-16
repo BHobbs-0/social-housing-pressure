@@ -23,13 +23,13 @@
                       "Entity": "dim_date"
                     }
                   },
-                  "Property": "financial_year"
+                  "Property": "financial_year_sort"
                 }
               },
-              "queryRef": "dim_date.financial_year",
-              "nativeQueryRef": "financial_year",
+              "queryRef": "dim_date.financial_year_sort",
+              "nativeQueryRef": "financial_year_sort",
               "active": true,
-              "displayName": "Financial year"
+              "displayName": "Financial year starting"
             }
           ]
         },
@@ -81,7 +81,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "10D"
                 }
               }
             },
@@ -97,7 +97,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#5E5A68'"
+                      "Value": "'#5C566E'"
                     }
                   }
                 }
@@ -122,7 +122,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#ECEAE4'"
+                      "Value": "'#E6E2F2'"
                     }
                   }
                 }
@@ -131,14 +131,14 @@
             "innerPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "30L"
+                  "Value": "35L"
                 }
               }
             },
-            "maxMarginFactor": {
+            "axisType": {
               "expr": {
                 "Literal": {
-                  "Value": "45L"
+                  "Value": "'Scalar'"
                 }
               }
             }
@@ -174,7 +174,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#5E5A68'"
+                      "Value": "'#5C566E'"
                     }
                   }
                 }
@@ -199,7 +199,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#ECEAE4'"
+                      "Value": "'#E6E2F2'"
                     }
                   }
                 }
@@ -223,7 +223,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#4B4460'"
+                      "Value": "'#E58A12'"
                     }
                   }
                 }
@@ -272,7 +272,80 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'New lettings each financial year'"
+                  "Value": "'New lettings, by the year each financial year began'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "18D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "20D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "24D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "24D"
                 }
               }
             }

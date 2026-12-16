@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "f708192av24",
   "position": {
-    "x": 50,
-    "y": 826,
+    "x": 552,
+    "y": 876,
     "z": 24000,
-    "height": 30,
-    "width": 700,
+    "height": 150,
+    "width": 370,
     "tabOrder": 24000
   },
   "visual": {
@@ -19,11 +19,35 @@
               {
                 "textRuns": [
                   {
-                    "value": "How it's built",
+                    "value": "Clean",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "15pt",
+                      "fontSize": "14pt",
                       "color": "#FFFFFF"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "4pt",
+                      "color": "#5E5A68"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Table layouts changed several times over 27 quarters, so the code checks that figures add up instead of trusting positions.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "12pt",
+                      "color": "#DAD3EE"
                     }
                   }
                 ]

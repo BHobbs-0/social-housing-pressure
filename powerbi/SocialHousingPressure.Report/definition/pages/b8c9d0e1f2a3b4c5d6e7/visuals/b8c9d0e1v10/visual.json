@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "b8c9d0e1v10",
   "position": {
-    "x": 26,
-    "y": 136,
+    "x": 27,
+    "y": 1046,
     "z": 10000,
-    "height": 24,
-    "width": 1150,
+    "height": 22,
+    "width": 1100,
     "tabOrder": 10000
   },
   "visual": {
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Select Back to return to the page you came from",
+                    "value": "Sources: MHCLG and the Regulator of Social Housing, Open Government Licence v3.0",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "11pt",
-                      "color": "#5E5A68"
+                      "fontSize": "9pt",
+                      "color": "#645E77"
                     }
                   }
                 ]

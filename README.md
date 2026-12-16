@@ -15,14 +15,14 @@ I built a Power BI dashboard that compares social housing and homelessness in al
 
 Colour the map five ways, filter by region or year, or click a council to see its figures. Every council has its own profile page.
 
-![Walkthrough of the dashboard: changing what the map shows, filtering to the North East, then moving through the other pages](docs/images/walkthrough.gif)
+![Walkthrough of the dashboard: choosing Newham on the map, changing what the map shows, then moving through the other pages](docs/images/walkthrough.gif)
 
 <details>
 <summary>See every page</summary>
 
 **Overview**
 
-![Overview page: headline figures, a map with one dot for each council, and charts comparing London with other regions](docs/images/01-overview.png)
+![Overview page: headline figures, a map with one hexagon for each council, and charts comparing London with other regions](docs/images/01-overview.png)
 
 **Homelessness**
 
@@ -96,7 +96,7 @@ Homelessness, lettings and housing stock are published separately, in spreadshee
 2. **Read.** The layout of the homelessness tables changed several times. The code finds most columns by checking that the figures add up, instead of relying on fixed positions.
 3. **Match the councils.** Dozens of councils merged or changed code between 2009 and 2024. Everything is converted to the 296 councils that exist now.
 4. **Check.** 29 automated checks run at the end of every build. About half compare the results with published totals, and the rest look for problems such as missing or duplicated councils.
-5. **Show.** The dashboard uses a star schema (shared council, region and date tables) and 120 DAX measures.
+5. **Show.** The dashboard uses a star schema (shared council, region and date tables) and 154 DAX measures. Some of them draw the small pictures, including the hexagon map, so they change with the filters.
 
 **Where to find things**
 

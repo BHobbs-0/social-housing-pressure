@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "a2b3c4d5v20",
   "position": {
-    "x": 48,
-    "y": 282,
+    "x": 623,
+    "y": 219,
     "z": 20000,
-    "height": 40,
-    "width": 512,
+    "height": 56,
+    "width": 211,
     "tabOrder": 20000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Note Duty"
+                  "Property": "Households in TA"
                 }
               },
-              "queryRef": "_Measures.Note Duty",
-              "nativeQueryRef": "Note Duty"
+              "queryRef": "_Measures.Households in TA",
+              "nativeQueryRef": "Households in TA"
             }
           ]
         }
@@ -47,7 +47,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "31D"
                 }
               }
             },
@@ -56,7 +56,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#1F1A2E'"
                     }
                   }
                 }
@@ -65,7 +65,7 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Segoe UI'"
+                  "Value": "'Segoe UI Semibold'"
                 }
               }
             },
@@ -79,7 +79,7 @@
             "textWrap": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },

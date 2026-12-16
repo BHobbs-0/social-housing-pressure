@@ -51,7 +51,7 @@ Calendar and UK financial year (April to March) attributes: `financial_year` ("2
 
 ### map_metric (5 rows, only in Power BI)
 
-The buttons above the map: Homelessness, Pressure score, New lettings, Social homes and Rent gap. It isn't related to any other table. The `Map Value` and `Map Colour` measures read which button is selected.
+The buttons above the map: Homelessness, Pressure score, New lettings, Social homes and Rent gap. It isn't related to any other table. The `Map Value` and `Pic Hex Map` measures read which button is selected.
 
 ## Facts
 

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "241a5d7av31",
   "position": {
-    "x": 1498,
-    "y": 220,
+    "x": 48,
+    "y": 363,
     "z": 31000,
-    "height": 56,
-    "width": 374,
+    "height": 28,
+    "width": 592,
     "tabOrder": 31000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Social Rent as % of Market"
+                  "Property": "Map Title"
                 }
               },
-              "queryRef": "_Measures.Social Rent as % of Market",
-              "nativeQueryRef": "Social Rent as % of Market"
+              "queryRef": "_Measures.Map Title",
+              "nativeQueryRef": "Map Title"
             }
           ]
         }
@@ -47,7 +47,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "30D"
+                  "Value": "14D"
                 }
               }
             },
@@ -56,7 +56,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1E1B26'"
+                      "Value": "'#1F1A2E'"
                     }
                   }
                 }

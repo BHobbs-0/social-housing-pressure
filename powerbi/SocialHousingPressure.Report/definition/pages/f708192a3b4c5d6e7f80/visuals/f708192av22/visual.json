@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "f708192av22",
   "position": {
-    "x": 1418,
-    "y": 680,
+    "x": 96,
+    "y": 876,
     "z": 22000,
-    "height": 104,
-    "width": 400,
+    "height": 150,
+    "width": 370,
     "tabOrder": 22000
   },
   "visual": {
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Re-let",
+                    "value": "Collect",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "12.5pt",
-                      "color": "#1E1B26"
+                      "fontSize": "14pt",
+                      "color": "#FFFFFF"
                     }
                   }
                 ]
@@ -31,11 +31,23 @@
               {
                 "textRuns": [
                   {
-                    "value": "An existing social home let again after the last tenant leaves.",
+                    "value": "",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "12.5pt",
+                      "fontSize": "4pt",
                       "color": "#5E5A68"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Python downloads the official spreadsheets. 29 of them feed this report.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "12pt",
+                      "color": "#DAD3EE"
                     }
                   }
                 ]

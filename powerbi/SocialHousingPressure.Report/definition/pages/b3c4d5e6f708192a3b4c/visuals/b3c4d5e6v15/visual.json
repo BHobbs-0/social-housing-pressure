@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "b3c4d5e6v15",
   "position": {
-    "x": 1296,
-    "y": 1046,
+    "x": 47,
+    "y": 219,
     "z": 15000,
-    "height": 22,
-    "width": 600,
+    "height": 64,
+    "width": 290,
     "tabOrder": 15000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Footer Supply"
+                  "Property": "New Lettings Latest Year"
                 }
               },
-              "queryRef": "_Measures.Footer Supply",
-              "nativeQueryRef": "Footer Supply"
+              "queryRef": "_Measures.New Lettings Latest Year",
+              "nativeQueryRef": "New Lettings Latest Year"
             }
           ]
         }
@@ -47,7 +47,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "42D"
                 }
               }
             },
@@ -56,7 +56,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#77727F'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }
@@ -65,21 +65,21 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Segoe UI'"
+                  "Value": "'Segoe UI Semibold'"
                 }
               }
             },
             "horizontalAlignment": {
               "expr": {
                 "Literal": {
-                  "Value": "'right'"
+                  "Value": "'left'"
                 }
               }
             },
             "textWrap": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },

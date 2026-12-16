@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "b3c4d5e6v36",
   "position": {
-    "x": 1160,
-    "y": 426,
+    "x": 48,
+    "y": 737,
     "z": 36000,
     "height": 22,
-    "width": 340,
+    "width": 880,
     "tabOrder": 36000
   },
   "visual": {
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Social homes per 1,000 households",
+                    "value": "Average weekly rent for homes let in 2024/25. Filled dot: social rent. Open dot: market rent",
                     "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
+                      "fontFamily": "Segoe UI",
                       "fontSize": "10pt",
-                      "color": "#1E1B26"
+                      "color": "#5E5A68"
                     }
                   }
                 ]

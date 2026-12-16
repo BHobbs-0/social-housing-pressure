@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "b8c9d0e1v09",
   "position": {
-    "x": 24,
-    "y": 96,
+    "x": 27,
+    "y": 136,
     "z": 9000,
-    "height": 40,
+    "height": 24,
     "width": 1150,
     "tabOrder": 9000
   },
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "How does one council compare?",
+                    "value": "Select Back to return to the page you came from",
                     "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "20pt",
-                      "color": "#1E1B26"
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#5E5A68"
                     }
                   }
                 ]

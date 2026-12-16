@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "241a5d7av16",
   "position": {
-    "x": 1296,
-    "y": 1046,
+    "x": 47,
+    "y": 219,
     "z": 16000,
-    "height": 22,
-    "width": 600,
+    "height": 64,
+    "width": 290,
     "tabOrder": 16000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Footer Coverage"
+                  "Property": "Households in TA"
                 }
               },
-              "queryRef": "_Measures.Footer Coverage",
-              "nativeQueryRef": "Footer Coverage"
+              "queryRef": "_Measures.Households in TA",
+              "nativeQueryRef": "Households in TA"
             }
           ]
         }
@@ -47,7 +47,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "42D"
                 }
               }
             },
@@ -56,7 +56,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#77727F'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }
@@ -65,21 +65,21 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Segoe UI'"
+                  "Value": "'Segoe UI Semibold'"
                 }
               }
             },
             "horizontalAlignment": {
               "expr": {
                 "Literal": {
-                  "Value": "'right'"
+                  "Value": "'left'"
                 }
               }
             },
             "textWrap": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },

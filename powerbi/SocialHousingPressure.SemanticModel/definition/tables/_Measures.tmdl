@@ -649,43 +649,6 @@ table _Measures
 		displayFolder: 8 Map
 		lineageTag: 6021b090-a2bf-5838-bc9e-6ec32a17d5ae
 
-	/// Five fixed bands per measure, so a colour means the same thing whatever is filtered
-	measure 'Map Colour' =
-			VAR _m = SELECTEDVALUE ( map_metric[metric], "Homelessness" )
-			VAR _v = [Map Value]
-			RETURN
-			    SWITCH (
-			        TRUE (),
-			        ISBLANK ( _v ), "#E6E3EA",
-			        _v < SWITCH ( _m, "Homelessness", 1, "Pressure score", 20, "New lettings", 6, "Social homes", 100, "Rent gap", 40 ), "#F3E3BC",
-			        _v < SWITCH ( _m, "Homelessness", 2.5, "Pressure score", 40, "New lettings", 9, "Social homes", 140, "Rent gap", 50 ), "#E6C373",
-			        _v < SWITCH ( _m, "Homelessness", 5, "Pressure score", 60, "New lettings", 12, "Social homes", 180, "Rent gap", 60 ), "#CF9A2E",
-			        _v < SWITCH ( _m, "Homelessness", 15, "Pressure score", 80, "New lettings", 15, "Social homes", 240, "Rent gap", 70 ), "#96630C",
-			        "#553404"
-			    )
-		displayFolder: 8 Map
-		lineageTag: 1eb8b6d4-697a-581d-85a2-dc9854d2a54f
-
-	/// Picture of the map key, drawn to match the chosen measure
-	measure 'Map Legend' =
-			VAR _m = SELECTEDVALUE ( map_metric[metric], "Homelessness" )
-			VAR _l0 = SWITCH ( _m, "Homelessness", "Under 1", "Pressure score", "Under 20", "New lettings", "Under 6", "Social homes", "Under 100", "Rent gap", "Under 40%25" )
-			VAR _l1 = SWITCH ( _m, "Homelessness", "1 to 2.5", "Pressure score", "20 to 40", "New lettings", "6 to 9", "Social homes", "100 to 140", "Rent gap", "40%25 to 50%25" )
-			VAR _l2 = SWITCH ( _m, "Homelessness", "2.5 to 5", "Pressure score", "40 to 60", "New lettings", "9 to 12", "Social homes", "140 to 180", "Rent gap", "50%25 to 60%25" )
-			VAR _l3 = SWITCH ( _m, "Homelessness", "5 to 15", "Pressure score", "60 to 80", "New lettings", "12 to 15", "Social homes", "180 to 240", "Rent gap", "60%25 to 70%25" )
-			VAR _l4 = SWITCH ( _m, "Homelessness", "15 or more", "Pressure score", "80 or more", "New lettings", "15 or more", "Social homes", "240 or more", "Rent gap", "70%25 or more" )
-			RETURN
-			    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 592 34'><g font-family='Segoe UI' font-size='12.5' fill='%235E5A68'><rect x='0' y='2' width='98' height='10' rx='5' fill='%23F3E3BC'/><rect x='104' y='2' width='98' height='10' rx='5' fill='%23E6C373'/><rect x='208' y='2' width='98' height='10' rx='5' fill='%23CF9A2E'/><rect x='312' y='2' width='98' height='10' rx='5' fill='%2396630C'/><rect x='416' y='2' width='98' height='10' rx='5' fill='%23553404'/><rect x='520' y='2' width='72' height='10' rx='5' fill='%23E6E3EA'/><text x='520' y='28'>No data</text>"
-			        & "<text x='0' y='28'>" & _l0 & "</text>"
-			        & "<text x='104' y='28'>" & _l1 & "</text>"
-			        & "<text x='208' y='28'>" & _l2 & "</text>"
-			        & "<text x='312' y='28'>" & _l3 & "</text>"
-			        & "<text x='416' y='28'>" & _l4 & "</text>"
-			        & "</g></svg>"
-		displayFolder: 8 Map
-		lineageTag: e1bc8c8e-3566-558c-abfc-056d714a4c29
-		dataCategory: ImageUrl
-
 	/// States a finding for all of England, or just names the area when a region is chosen
 	measure 'Map Title' =
 			VAR _region = IF ( HASONEVALUE ( dim_region[region_name] ), VALUES ( dim_region[region_name] ) )
@@ -719,11 +682,6 @@ table _Measures
 		displayFolder: 8 Map
 		lineageTag: 7999198d-1f1a-5dc7-90e6-9c1522d571ad
 
-	/// Points to London on the map, and disappears when London is filtered out
-	measure 'Map London Label' = IF ( NOT ISFILTERED ( dim_region ) || "London" IN VALUES ( dim_region[region_name] ), UNICHAR ( 8593 ) & " London", "" )
-		displayFolder: 8 Map
-		lineageTag: 319fd06b-3993-54eb-a0e9-dff7288be0b7
-
 	measure 'Map Subtitle' =
 			SWITCH (
 			    SELECTEDVALUE ( map_metric[metric], "Homelessness" ),
@@ -748,15 +706,6 @@ table _Measures
 		displayFolder: 8 Map
 		lineageTag: d7374c81-8bc1-54fb-a095-747185a2e39b
 
-	/// Gold for London, pale purple for England, purple for everywhere else
-	measure 'Colour London' = SWITCH ( SELECTEDVALUE ( dim_region[region_name] ), "London", "#BD861C", "England", "#8A819E", "#4B4460" )
-		displayFolder: 8 Map
-		lineageTag: 8f2d2a52-ac07-5f62-910d-2ecb3df50735
-
-	measure 'Colour London Council' = IF ( SELECTEDVALUE ( dim_local_authority[region_name] ) = "London", "#BD861C", "#4B4460" )
-		displayFolder: 8 Map
-		lineageTag: 1ed5feb8-709e-54d1-aba2-6f5a4698587e
-
 	measure 'Headline Overview' =
 			VAR _label = [Selection Label]
 			VAR _who = IF ( _label IN { "North East", "North West", "East Midlands", "West Midlands", "South East", "South West", "East of England" }, "The " & _label, _label )
@@ -769,16 +718,6 @@ table _Measures
 			    )
 		displayFolder: 7 Report text
 		lineageTag: 8014c4dc-a401-54a4-88ad-2789eb1a82df
-
-	measure 'Note TA' =
-			VAR _since = [TA Change since Sep 2019 %]
-			VAR _year = [TA Change vs Year Earlier %]
-			RETURN
-			    IF ( ISBLANK ( _since ) && ISBLANK ( _year ), "No earlier figures to compare", "" )
-			        & IF ( ISBLANK ( _since ), "", FORMAT ( ABS ( _since ), "0%" ) & IF ( _since >= 0, " more", " fewer" ) & " than in September 2019" )
-			        & IF ( ISBLANK ( _year ), "", ", " & FORMAT ( ABS ( _year ), "0.0%" ) & IF ( _year >= 0, " more", " fewer" ) & " than a year earlier" )
-		displayFolder: 7 Report text
-		lineageTag: 69e3adff-cdce-5b1e-800b-392961667eda
 
 	measure 'Note Children' = IF ( ISBLANK ( [TA Households with Children %] ), "No figure reported", FORMAT ( [TA Households with Children %], "0%" ) & " of these households include children" )
 		displayFolder: 7 Report text
@@ -866,30 +805,6 @@ table _Measures
 		displayFolder: 5 Pressure
 		lineageTag: a846dbb1-1d2f-512b-8df6-d686fdc3a68b
 
-	/// Compares whole-number scores, as shown on the chart, so ties are named as ties
-	measure 'Title Top Pressure' =
-			VAR _t = FILTER ( ADDCOLUMNS ( VALUES ( dim_local_authority[la_name] ), "@s", [Pressure Index 2024/25] ), NOT ISBLANK ( [@s] ) )
-			VAR _best = ROUND ( MAXX ( _t, [@s] ), 0 )
-			VAR _tied = FILTER ( _t, ROUND ( [@s], 0 ) = _best )
-			RETURN
-			    SWITCH (
-			        COUNTROWS ( _tied ),
-			        BLANK (), "No pressure score",
-			        1, [Top Pressure Council] & " has the highest pressure score",
-			        2, CONCATENATEX ( _tied, dim_local_authority[la_name], " and ", dim_local_authority[la_name], ASC ) & " share the top score",
-			        COUNTROWS ( _tied ) & " councils share the top score"
-			    )
-		displayFolder: 7 Report text
-		lineageTag: 19d40be8-4c59-5eaa-9890-af8a41753814
-
-	measure 'Note Top Pressure' =
-			VAR _c = [Top Pressure Council]
-			VAR _t = CALCULATE ( [TA per 1,000 Households], dim_local_authority[la_name] = _c )
-			RETURN
-			    "Scores " & [Top Pressure Score] & " out of 100. " & FORMAT ( _t, "0" ) & " per 1,000 in temporary accommodation"
-		displayFolder: 7 Report text
-		lineageTag: 124629fc-909a-5565-9c74-26d726c32ebf
-
 	measure 'Councils Scored' = COUNTROWS ( FILTER ( VALUES ( dim_local_authority[la_name] ), NOT ISBLANK ( [Pressure Index 2024/25] ) ) )
 		formatString: 0
 		displayFolder: 5 Pressure
@@ -899,51 +814,12 @@ table _Measures
 		displayFolder: 7 Report text
 		lineageTag: dfd738ff-857e-50f7-b5bb-5511c3d444a8
 
-	/// Small line of households in TA since 2019, scaled from zero to that council's own peak
-	measure 'TA Sparkline' =
-			VAR _pts =
-			    CALCULATETABLE (
-			        SELECTCOLUMNS (
-			            FILTER ( fact_homelessness, NOT ISBLANK ( fact_homelessness[households_in_ta] ) ),
-			            "@d", fact_homelessness[quarter_end],
-			            "@v", fact_homelessness[households_in_ta]
-			        ),
-			        REMOVEFILTERS ( dim_date )
-			    )
-			VAR _max = MAXX ( _pts, [@v] )
-			VAR _xy = ADDCOLUMNS ( _pts, "@x", 3 + 112 * DIVIDE ( [@d] - DATE ( 2019, 9, 30 ), DATE ( 2026, 3, 31 ) - DATE ( 2019, 9, 30 ) ), "@y", 23 - 19 * DIVIDE ( [@v], _max ) )
-			VAR _last = TOPN ( 1, _xy, [@d], DESC )
-			RETURN
-			    IF (
-			        HASONEVALUE ( dim_local_authority[la_name] ) && COUNTROWS ( _pts ) > 1,
-			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 26'><polyline fill='none' stroke='%234B4460' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' points='"
-			            & CONCATENATEX ( _xy, FORMAT ( [@x], "0.0" ) & "," & FORMAT ( [@y], "0.0" ), " ", [@d], ASC )
-			            & "'/><circle r='3' fill='%23BD861C' cx='" & FORMAT ( MAXX ( _last, [@x] ), "0.0" ) & "' cy='" & FORMAT ( MAXX ( _last, [@y] ), "0.0" ) & "'/></svg>"
-			    )
-		displayFolder: 8 Map
-		lineageTag: 6e0f4c90-68ab-50d6-855d-9546df9c077d
-		dataCategory: ImageUrl
-
 	measure 'Title Lettings' =
 			VAR _now = [New Lettings Latest Year]
 			RETURN
 			    IF ( ISBLANK ( _now ), "New social lettings", "New social lettings are " & SUBSTITUTE ( [Note Lettings], "The most", "the most" ) )
 		displayFolder: 7 Report text
 		lineageTag: db3029dc-66d4-57aa-a2f8-3b747ee0e353
-
-	/// 1 for the five lowest and five highest councils in the selection, used to filter the chart
-	measure 'Rent Extremes' =
-			VAR _me = [Social Rent as % of Market]
-			VAR _t = FILTER ( ADDCOLUMNS ( ALLSELECTED ( dim_local_authority[la_name] ), "@r", [Social Rent as % of Market] ), NOT ISBLANK ( [@r] ) )
-			RETURN
-			    IF (
-			        NOT ISBLANK ( _me )
-			            && ( COUNTROWS ( FILTER ( _t, [@r] < _me ) ) < 5 || COUNTROWS ( FILTER ( _t, [@r] > _me ) ) < 5 ),
-			        1
-			    )
-		formatString: 0
-		displayFolder: 4 Rents and affordability (weekly, GBP)
-		lineageTag: 48cbbd20-f373-5b55-b8a4-cb9c57d687b5
 
 	measure 'Title Rent Range' =
 			VAR _t = FILTER ( ADDCOLUMNS ( ALLSELECTED ( dim_local_authority[la_name] ), "@r", [Social Rent as % of Market] ), NOT ISBLANK ( [@r] ) )
@@ -1083,6 +959,1005 @@ table _Measures
 	measure 'Subtitle Profile Rate' = "Households in temporary accommodation per 1,000, " & [Latest Quarter Label]
 		displayFolder: 7 Report text
 		lineageTag: 42323af1-1f31-52ba-a9a7-d94468a41a1e
+
+	/// Bar for the regional rate table. Amber is London, violet is England
+	measure 'Pic Region Rate' =
+			VAR _v = [TA Rate incl England]
+			VAR _top = MAXX ( ALLSELECTED ( dim_region[region_name], dim_region[is_england_total] ), [TA Rate incl England] )
+			VAR _w = MAX ( 12, 250 * DIVIDE ( _v, _top ) )
+			VAR _c = SWITCH ( SELECTEDVALUE ( dim_region[region_name] ), "London", "a", "England", "s", "n" )
+			RETURN
+			    IF (
+			        ISBLANK ( _v ),
+			        BLANK (),
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 250 20' font-family='Segoe UI'><defs><linearGradient id='a' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%23E58A12' stop-opacity='1'/><stop offset='1' stop-color='%23FFC457' stop-opacity='1'/></linearGradient><linearGradient id='s' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%235B46B0' stop-opacity='1'/><stop offset='1' stop-color='%239385E0' stop-opacity='1'/></linearGradient><linearGradient id='n' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%238E82C9' stop-opacity='1'/><stop offset='1' stop-color='%23B9B0E6' stop-opacity='1'/></linearGradient></defs><rect y='4' width='250' height='12' rx='6' fill='%23E9E5F5'/><rect y='4' width='"
+			        & FORMAT ( _w, "0.0" )
+			        & "' height='12' rx='6' fill='url(%23"
+			        & _c
+			        & ")'/></svg>"
+			    )
+		displayFolder: 9 Pictures
+		lineageTag: 698639ab-e870-5505-a4d4-36fbc2474eaa
+		dataCategory: ImageUrl
+
+	/// Bar for the share of homes re-let in each region
+	measure 'Pic Region Relet' =
+			VAR _v = [Re-let Rate %]
+			VAR _top = MAXX ( ALLSELECTED ( dim_region[region_name], dim_region[is_england_total] ), [Re-let Rate %] )
+			VAR _w = MAX ( 10, 250 * DIVIDE ( _v, _top ) )
+			VAR _c = SWITCH ( SELECTEDVALUE ( dim_region[region_name] ), "London", "a", "England", "s", "n" )
+			RETURN
+			    IF (
+			        ISBLANK ( _v ),
+			        BLANK (),
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 250 18' font-family='Segoe UI'><defs><linearGradient id='a' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%23E58A12' stop-opacity='1'/><stop offset='1' stop-color='%23FFC457' stop-opacity='1'/></linearGradient><linearGradient id='s' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%235B46B0' stop-opacity='1'/><stop offset='1' stop-color='%239385E0' stop-opacity='1'/></linearGradient><linearGradient id='n' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%238E82C9' stop-opacity='1'/><stop offset='1' stop-color='%23B9B0E6' stop-opacity='1'/></linearGradient></defs><rect y='4' width='250' height='10' rx='5' fill='%23E9E5F5'/><rect y='4' width='"
+			        & FORMAT ( _w, "0.0" )
+			        & "' height='10' rx='5' fill='url(%23"
+			        & _c
+			        & ")'/></svg>"
+			    )
+		displayFolder: 9 Pictures
+		lineageTag: 8e8ef512-de79-575f-bac0-66bea3009818
+		dataCategory: ImageUrl
+
+	/// Bar for social homes per 1,000 households in each region
+	measure 'Pic Region Homes' =
+			VAR _v = [Social Homes per 1,000 Households]
+			VAR _top = MAXX ( ALLSELECTED ( dim_region[region_name], dim_region[is_england_total] ), [Social Homes per 1,000 Households] )
+			VAR _w = MAX ( 10, 250 * DIVIDE ( _v, _top ) )
+			VAR _c = SWITCH ( SELECTEDVALUE ( dim_region[region_name] ), "London", "a", "England", "s", "n" )
+			RETURN
+			    IF (
+			        ISBLANK ( _v ),
+			        BLANK (),
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 250 18' font-family='Segoe UI'><defs><linearGradient id='a' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%23E58A12' stop-opacity='1'/><stop offset='1' stop-color='%23FFC457' stop-opacity='1'/></linearGradient><linearGradient id='s' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%235B46B0' stop-opacity='1'/><stop offset='1' stop-color='%239385E0' stop-opacity='1'/></linearGradient><linearGradient id='n' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%238E82C9' stop-opacity='1'/><stop offset='1' stop-color='%23B9B0E6' stop-opacity='1'/></linearGradient></defs><rect y='4' width='250' height='10' rx='5' fill='%23E9E5F5'/><rect y='4' width='"
+			        & FORMAT ( _w, "0.0" )
+			        & "' height='10' rx='5' fill='url(%23"
+			        & _c
+			        & ")'/></svg>"
+			    )
+		displayFolder: 9 Pictures
+		lineageTag: 945a4a15-8c62-522f-8cc6-541858c4439e
+		dataCategory: ImageUrl
+
+	/// Bar for growth since 2019, London against the rest
+	measure 'Pic Growth' =
+			VAR _v = [TA Growth incl England]
+			VAR _top = MAXX ( ALLSELECTED ( dim_region[region_group] ), [TA Growth incl England] )
+			VAR _w = MAX ( 18, 150 * DIVIDE ( _v, _top ) )
+			VAR _c = SWITCH ( SELECTEDVALUE ( dim_region[region_group] ), "London", "a", "England", "s", "n" )
+			RETURN
+			    IF (
+			        ISBLANK ( _v ),
+			        BLANK (),
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 30' font-family='Segoe UI'><defs><linearGradient id='a' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%23E58A12' stop-opacity='1'/><stop offset='1' stop-color='%23FFC457' stop-opacity='1'/></linearGradient><linearGradient id='s' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%235B46B0' stop-opacity='1'/><stop offset='1' stop-color='%239385E0' stop-opacity='1'/></linearGradient><linearGradient id='n' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%238E82C9' stop-opacity='1'/><stop offset='1' stop-color='%23B9B0E6' stop-opacity='1'/></linearGradient></defs><rect y='6' width='150' height='18' rx='9' fill='%23E9E5F5'/><rect y='6' width='"
+			        & FORMAT ( _w, "0.0" )
+			        & "' height='18' rx='9' fill='url(%23"
+			        & _c
+			        & ")'/></svg>"
+			    )
+		displayFolder: 9 Pictures
+		lineageTag: 984f555f-6457-52f8-b891-77ecdaa735ad
+		dataCategory: ImageUrl
+
+	/// Bar for the pressure score, out of 100
+	measure 'Pic Pressure Bar' =
+			VAR _v = [Pressure Index 2024/25]
+			VAR _top = 100
+			VAR _w = MAX ( 10, 112 * DIVIDE ( _v, _top ) )
+			VAR _c = IF ( SELECTEDVALUE ( dim_local_authority[region_name] ) = "London", "a", "n" )
+			RETURN
+			    IF (
+			        ISBLANK ( _v ),
+			        BLANK (),
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 112 24' font-family='Segoe UI'><defs><linearGradient id='a' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%23E58A12' stop-opacity='1'/><stop offset='1' stop-color='%23FFC457' stop-opacity='1'/></linearGradient><linearGradient id='s' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%235B46B0' stop-opacity='1'/><stop offset='1' stop-color='%239385E0' stop-opacity='1'/></linearGradient><linearGradient id='n' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%238E82C9' stop-opacity='1'/><stop offset='1' stop-color='%23B9B0E6' stop-opacity='1'/></linearGradient></defs><rect y='7' width='112' height='10' rx='5' fill='%23E9E5F5'/><rect y='7' width='"
+			        & FORMAT ( _w, "0.0" )
+			        & "' height='10' rx='5' fill='url(%23"
+			        & _c
+			        & ")'/></svg>"
+			    )
+		displayFolder: 9 Pictures
+		lineageTag: af8e0217-5409-5f56-8b4a-359636a9885b
+		dataCategory: ImageUrl
+
+	/// Bar for households in temporary accommodation, scaled to the longest shown
+	measure 'Pic Households Bar' =
+			VAR _v = [Households in TA]
+			VAR _top = MAXX ( ALLSELECTED ( dim_local_authority[la_name] ), [Households in TA] )
+			VAR _w = MAX ( 10, 340 * DIVIDE ( _v, _top ) )
+			VAR _c = IF ( SELECTEDVALUE ( dim_local_authority[region_name] ) = "London", "a", "n" )
+			RETURN
+			    IF (
+			        ISBLANK ( _v ),
+			        BLANK (),
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 340 20' font-family='Segoe UI'><defs><linearGradient id='a' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%23E58A12' stop-opacity='1'/><stop offset='1' stop-color='%23FFC457' stop-opacity='1'/></linearGradient><linearGradient id='s' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%235B46B0' stop-opacity='1'/><stop offset='1' stop-color='%239385E0' stop-opacity='1'/></linearGradient><linearGradient id='n' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%238E82C9' stop-opacity='1'/><stop offset='1' stop-color='%23B9B0E6' stop-opacity='1'/></linearGradient></defs><rect y='5' width='340' height='10' rx='5' fill='%23E9E5F5'/><rect y='5' width='"
+			        & FORMAT ( _w, "0.0" )
+			        & "' height='10' rx='5' fill='url(%23"
+			        & _c
+			        & ")'/></svg>"
+			    )
+		displayFolder: 9 Pictures
+		lineageTag: dc9fa0c2-3061-5297-94ae-f8b82c8a2374
+		dataCategory: ImageUrl
+
+	/// Slim bar for the pressure score, out of 100
+	measure 'Pic Score Bar' =
+			VAR _v = [Pressure Index 2024/25]
+			VAR _top = 100
+			VAR _w = MAX ( 8, 130 * DIVIDE ( _v, _top ) )
+			VAR _c = IF ( SELECTEDVALUE ( dim_local_authority[region_name] ) = "London", "a", "n" )
+			RETURN
+			    IF (
+			        ISBLANK ( _v ),
+			        BLANK (),
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 20' font-family='Segoe UI'><defs><linearGradient id='a' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%23E58A12' stop-opacity='1'/><stop offset='1' stop-color='%23FFC457' stop-opacity='1'/></linearGradient><linearGradient id='s' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%235B46B0' stop-opacity='1'/><stop offset='1' stop-color='%239385E0' stop-opacity='1'/></linearGradient><linearGradient id='n' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%238E82C9' stop-opacity='1'/><stop offset='1' stop-color='%23B9B0E6' stop-opacity='1'/></linearGradient></defs><rect y='6' width='130' height='8' rx='4' fill='%23E9E5F5'/><rect y='6' width='"
+			        & FORMAT ( _w, "0.0" )
+			        & "' height='8' rx='4' fill='url(%23"
+			        & _c
+			        & ")'/></svg>"
+			    )
+		displayFolder: 9 Pictures
+		lineageTag: 7925fa8a-734f-5bcc-a0a1-144219bfe364
+		dataCategory: ImageUrl
+
+	/// Bar for social rent as a share of market rent
+	measure 'Pic Rent Share' =
+			VAR _v = [Social Rent as % of Market]
+			VAR _top = 1
+			VAR _w = MAX ( 12, 196 * DIVIDE ( _v, _top ) )
+			VAR _c = IF ( SELECTEDVALUE ( dim_local_authority[region_name] ) = "London", "a", "n" )
+			RETURN
+			    IF (
+			        ISBLANK ( _v ),
+			        BLANK (),
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 196 24' font-family='Segoe UI'><defs><linearGradient id='a' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%23E58A12' stop-opacity='1'/><stop offset='1' stop-color='%23FFC457' stop-opacity='1'/></linearGradient><linearGradient id='s' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%235B46B0' stop-opacity='1'/><stop offset='1' stop-color='%239385E0' stop-opacity='1'/></linearGradient><linearGradient id='n' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%238E82C9' stop-opacity='1'/><stop offset='1' stop-color='%23B9B0E6' stop-opacity='1'/></linearGradient></defs><rect y='6' width='196' height='12' rx='6' fill='%23E9E5F5'/><rect y='6' width='"
+			        & FORMAT ( _w, "0.0" )
+			        & "' height='12' rx='6' fill='url(%23"
+			        & _c
+			        & ")'/></svg>"
+			    )
+		displayFolder: 9 Pictures
+		lineageTag: fd015192-9c55-5275-8095-da655f4116c3
+		dataCategory: ImageUrl
+
+	/// Rank badge, darkest for first place
+	measure 'Pic Rank Pressure' =
+			VAR _v = [Pressure Index 2024/25]
+			VAR _r = RANKX ( ALLSELECTED ( dim_local_authority[la_name] ), [Pressure Index 2024/25] )
+			RETURN
+			    IF (
+			        ISBLANK ( _v ),
+			        BLANK (),
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 112 24' font-family='Segoe UI'><defs><linearGradient id='h' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%23231A3D' stop-opacity='1'/><stop offset='1' stop-color='%2355409A' stop-opacity='1'/></linearGradient></defs><rect y='2' width='20' height='20' rx='6.5' fill='"
+			        & IF ( _r = 1, "url(%23h)", "%23E9E5F5" )
+			        & "'/><text x='10' y='16.2' font-size='11.5' font-weight='600' text-anchor='middle' fill='"
+			        & IF ( _r = 1, "white", "%235C566E" )
+			        & "'>"
+			        & _r
+			        & "</text></svg>"
+			    )
+		displayFolder: 9 Pictures
+		lineageTag: c0b0656d-e500-514b-aa19-4167fc3f4f91
+		dataCategory: ImageUrl
+
+	/// Rank badge, darkest for first place
+	measure 'Pic Rank Households' =
+			VAR _v = [Households in TA]
+			VAR _r = RANKX ( ALLSELECTED ( dim_local_authority[la_name] ), [Households in TA] )
+			RETURN
+			    IF (
+			        ISBLANK ( _v ),
+			        BLANK (),
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 340 20' font-family='Segoe UI'><defs><linearGradient id='h' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%23231A3D' stop-opacity='1'/><stop offset='1' stop-color='%2355409A' stop-opacity='1'/></linearGradient></defs><rect y='0' width='20' height='20' rx='6.5' fill='"
+			        & IF ( _r = 1, "url(%23h)", "%23E9E5F5" )
+			        & "'/><text x='10' y='14.2' font-size='11.5' font-weight='600' text-anchor='middle' fill='"
+			        & IF ( _r = 1, "white", "%235C566E" )
+			        & "'>"
+			        & _r
+			        & "</text></svg>"
+			    )
+		displayFolder: 9 Pictures
+		lineageTag: f117c8a2-128a-5a7c-8583-5ff6ad7f13d5
+		dataCategory: ImageUrl
+
+	/// Bar for each council's rate, up to 60 per 1,000. The dark tick is England
+	measure 'Pic Council Rate' =
+			VAR _v = [TA per 1,000 Households]
+			VAR _w = MAX ( 8, MIN ( 130, 130 * DIVIDE ( _v, 60 ) ) )
+			VAR _e = 130 * DIVIDE ( [TA per 1,000 (England)], 60 )
+			VAR _c = IF ( SELECTEDVALUE ( dim_local_authority[region_name] ) = "London", "a", "n" )
+			RETURN
+			    IF (
+			        ISBLANK ( _v ),
+			        BLANK (),
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 26' font-family='Segoe UI'><defs><linearGradient id='a' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%23E58A12' stop-opacity='1'/><stop offset='1' stop-color='%23FFC457' stop-opacity='1'/></linearGradient><linearGradient id='s' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%235B46B0' stop-opacity='1'/><stop offset='1' stop-color='%239385E0' stop-opacity='1'/></linearGradient><linearGradient id='n' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%238E82C9' stop-opacity='1'/><stop offset='1' stop-color='%23B9B0E6' stop-opacity='1'/></linearGradient></defs><rect y='9' width='130' height='8' rx='4' fill='%23E9E5F5'/><rect y='9' width='"
+			        & FORMAT ( _w, "0.0" )
+			        & "' height='8' rx='4' fill='url(%23"
+			        & _c
+			        & ")'/><rect x='"
+			        & FORMAT ( _e, "0.0" )
+			        & "' y='5' width='2' height='16' rx='1' fill='%231F1A2E'/></svg>"
+			    )
+		displayFolder: 9 Pictures
+		lineageTag: 1aa5e13d-54af-515f-aa74-32e64b8d2e3c
+		dataCategory: ImageUrl
+
+	/// Households in temporary accommodation since 2019, for the dark card. Starts at zero
+	measure 'Pic Hero Trend' =
+			VAR _p =
+			    FILTER (
+			        ADDCOLUMNS (
+			            CALCULATETABLE ( VALUES ( fact_homelessness_published[quarter_end] ), ALL ( dim_date ), ALL ( dim_region ) ),
+			            "@d", fact_homelessness_published[quarter_end],
+			            "@v", VAR _d = fact_homelessness_published[quarter_end] RETURN CALCULATE ( [Households in TA], REMOVEFILTERS ( dim_date ), dim_date[date] = _d )
+			        ),
+			        NOT ISBLANK ( [@v] )
+			    )
+			VAR _max = MAXX ( _p, [@v] )
+			VAR _d0 = MINX ( _p, [@d] )
+			VAR _d1 = MAXX ( _p, [@d] )
+			VAR _xy = ADDCOLUMNS ( _p, "@x", 6 + 238 * DIVIDE ( [@d] - _d0, _d1 - _d0 ), "@y", 100 - 92 * DIVIDE ( [@v], _max ) )
+			VAR _line = CONCATENATEX ( _xy, FORMAT ( [@x], "0.0" ) & "," & FORMAT ( [@y], "0.0" ), " ", [@d], ASC )
+			VAR _last = TOPN ( 1, _xy, [@d], DESC )
+			RETURN
+			    IF (
+			        COUNTROWS ( _p ) < 2,
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'/>",
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 250 104' font-family='Segoe UI'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23FFC75F' stop-opacity='0.55'/><stop offset='1' stop-color='%23FFC75F' stop-opacity='0'/></linearGradient></defs><polygon fill='url(%23g)' points='6,104 "
+			        & _line
+			        & " 244,104'/><polyline fill='none' stroke='%23FFC75F' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' points='"
+			        & _line
+			        & "'/><circle r='4.5' fill='white' stroke='%23FFC75F' stroke-width='2.4' cx='"
+			        & FORMAT ( MAXX ( _last, [@x] ), "0.0" )
+			        & "' cy='"
+			        & FORMAT ( MAXX ( _last, [@y] ), "0.0" )
+			        & "'/></svg>"
+			    )
+		displayFolder: 9 Pictures
+		lineageTag: ddee93d2-f1f5-5147-8212-b95b59ee0e16
+		dataCategory: ImageUrl
+
+	/// Households in temporary accommodation since 2019, for a white card. Starts at zero
+	measure 'Pic Small Trend' =
+			VAR _p =
+			    FILTER (
+			        ADDCOLUMNS (
+			            CALCULATETABLE ( VALUES ( fact_homelessness_published[quarter_end] ), ALL ( dim_date ), ALL ( dim_region ) ),
+			            "@d", fact_homelessness_published[quarter_end],
+			            "@v", VAR _d = fact_homelessness_published[quarter_end] RETURN CALCULATE ( [Households in TA], REMOVEFILTERS ( dim_date ), dim_date[date] = _d )
+			        ),
+			        NOT ISBLANK ( [@v] )
+			    )
+			VAR _max = MAXX ( _p, [@v] )
+			VAR _d0 = MINX ( _p, [@d] )
+			VAR _d1 = MAXX ( _p, [@d] )
+			VAR _xy = ADDCOLUMNS ( _p, "@x", 6 + 138 * DIVIDE ( [@d] - _d0, _d1 - _d0 ), "@y", 64 - 56 * DIVIDE ( [@v], _max ) )
+			VAR _line = CONCATENATEX ( _xy, FORMAT ( [@x], "0.0" ) & "," & FORMAT ( [@y], "0.0" ), " ", [@d], ASC )
+			VAR _last = TOPN ( 1, _xy, [@d], DESC )
+			RETURN
+			    IF (
+			        COUNTROWS ( _p ) < 2,
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'/>",
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 68' font-family='Segoe UI'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%239385E0' stop-opacity='0.45'/><stop offset='1' stop-color='%239385E0' stop-opacity='0'/></linearGradient></defs><polygon fill='url(%23g)' points='6,68 "
+			        & _line
+			        & " 144,68'/><polyline fill='none' stroke='%235B46B0' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' points='"
+			        & _line
+			        & "'/><circle r='4.5' fill='white' stroke='%235B46B0' stroke-width='2.4' cx='"
+			        & FORMAT ( MAXX ( _last, [@x] ), "0.0" )
+			        & "' cy='"
+			        & FORMAT ( MAXX ( _last, [@y] ), "0.0" )
+			        & "'/></svg>"
+			    )
+		displayFolder: 9 Pictures
+		lineageTag: 7b8ee1da-ff9b-553e-b81e-5bc1b2ab8473
+		dataCategory: ImageUrl
+
+	/// Small line of households in TA since 2019, scaled from zero to that council's own peak
+	measure 'TA Sparkline' =
+			VAR _p =
+			    CALCULATETABLE (
+			        SELECTCOLUMNS ( FILTER ( fact_homelessness, NOT ISBLANK ( fact_homelessness[households_in_ta] ) ), "@d", fact_homelessness[quarter_end], "@v", fact_homelessness[households_in_ta] ),
+			        REMOVEFILTERS ( dim_date )
+			    )
+			VAR _max = MAXX ( _p, [@v] )
+			VAR _d0 = MINX ( _p, [@d] )
+			VAR _d1 = MAXX ( _p, [@d] )
+			VAR _xy = ADDCOLUMNS ( _p, "@x", 4.8 + 120.4 * DIVIDE ( [@d] - _d0, _d1 - _d0 ), "@y", 22 - 14 * DIVIDE ( [@v], _max ) )
+			VAR _line = CONCATENATEX ( _xy, FORMAT ( [@x], "0.0" ) & "," & FORMAT ( [@y], "0.0" ), " ", [@d], ASC )
+			VAR _last = TOPN ( 1, _xy, [@d], DESC )
+			RETURN
+			    IF (
+			        NOT HASONEVALUE ( dim_local_authority[la_name] ) || COUNTROWS ( _p ) < 2,
+			        BLANK (),
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 26' font-family='Segoe UI'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%239385E0' stop-opacity='0.5'/><stop offset='1' stop-color='%239385E0' stop-opacity='0'/></linearGradient></defs><polygon fill='url(%23g)' points='4.8,26 "
+			        & _line
+			        & " 125.19999999999999,26'/><polyline fill='none' stroke='%235B46B0' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round' points='"
+			        & _line
+			        & "'/><circle r='3.3' fill='white' stroke='%235B46B0' stroke-width='1.44' cx='"
+			        & FORMAT ( MAXX ( _last, [@x] ), "0.0" )
+			        & "' cy='"
+			        & FORMAT ( MAXX ( _last, [@y] ), "0.0" )
+			        & "'/></svg>"
+			    )
+		displayFolder: 9 Pictures
+		lineageTag: 6e0f4c90-68ab-50d6-855d-9546df9c077d
+		dataCategory: ImageUrl
+
+	/// Housing association homes since 2015. Starts at zero
+	measure 'Pic HA Homes' =
+			VAR _p =
+			    FILTER (
+			        ADDCOLUMNS (
+			            CALCULATETABLE ( VALUES ( fact_prp_stock[as_at] ), ALL ( dim_date ), ALL ( dim_region ), ALL ( dim_local_authority ) ),
+			            "@d", fact_prp_stock[as_at],
+			            "@v", VAR _d = fact_prp_stock[as_at] RETURN CALCULATE ( [HA Social Homes], REMOVEFILTERS ( dim_date ), dim_date[date] = _d )
+			        ),
+			        NOT ISBLANK ( [@v] )
+			    )
+			VAR _max = MAXX ( _p, [@v] )
+			VAR _d0 = MINX ( _p, [@d] )
+			VAR _d1 = MAXX ( _p, [@d] )
+			VAR _xy = ADDCOLUMNS ( _p, "@x", 6 + 138 * DIVIDE ( [@d] - _d0, _d1 - _d0 ), "@y", 64 - 56 * DIVIDE ( [@v], _max ) )
+			VAR _line = CONCATENATEX ( _xy, FORMAT ( [@x], "0.0" ) & "," & FORMAT ( [@y], "0.0" ), " ", [@d], ASC )
+			VAR _last = TOPN ( 1, _xy, [@d], DESC )
+			RETURN
+			    IF (
+			        COUNTROWS ( _p ) < 2,
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'/>",
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 68' font-family='Segoe UI'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%239385E0' stop-opacity='0.45'/><stop offset='1' stop-color='%239385E0' stop-opacity='0'/></linearGradient></defs><polygon fill='url(%23g)' points='6,68 "
+			        & _line
+			        & " 144,68'/><polyline fill='none' stroke='%235B46B0' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' points='"
+			        & _line
+			        & "'/><circle r='4.5' fill='white' stroke='%235B46B0' stroke-width='2.4' cx='"
+			        & FORMAT ( MAXX ( _last, [@x] ), "0.0" )
+			        & "' cy='"
+			        & FORMAT ( MAXX ( _last, [@y] ), "0.0" )
+			        & "'/></svg>"
+			    )
+		displayFolder: 9 Pictures
+		lineageTag: c42368a1-7e3b-570b-bf63-d5a889243ea4
+		dataCategory: ImageUrl
+
+	/// Share of households in temporary accommodation that include children
+	measure 'Pic Children Ring' =
+			VAR _v = [TA Households with Children %]
+			RETURN
+			    IF (
+			        ISBLANK ( _v ),
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'/>",
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 76 76' font-family='Segoe UI'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%239385E0' stop-opacity='1'/><stop offset='1' stop-color='%235B46B0' stop-opacity='1'/></linearGradient></defs><circle cx='38' cy='38' r='31' fill='none' stroke='%23E9E5F5' stroke-width='10'/><circle cx='38' cy='38' r='31' fill='none' stroke='url(%23g)' stroke-width='10' stroke-linecap='round' stroke-dasharray='"
+			        & FORMAT ( _v * 194.78, "0.0" )
+			        & " 196' transform='rotate(-90 38 38)'/><text x='38' y='44.1' font-size='17' font-weight='600' text-anchor='middle' fill='%231F1A2E'>"
+			        & FORMAT ( _v * 100, "0" )
+			        & "%25</text></svg>"
+			    )
+		displayFolder: 9 Pictures
+		lineageTag: 3e0804ab-6489-54b2-be35-3535ceabf046
+		dataCategory: ImageUrl
+
+	/// Share of households helped before losing their home
+	measure 'Pic Prevention Ring' =
+			VAR _v = [Prevention Share Latest Year]
+			RETURN
+			    IF (
+			        ISBLANK ( _v ),
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'/>",
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 104 104' font-family='Segoe UI'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23FFD98F' stop-opacity='1'/><stop offset='1' stop-color='%23FFC457' stop-opacity='1'/></linearGradient></defs><circle cx='52' cy='52' r='42' fill='none' stroke='%235E4F8F' stroke-width='13'/><circle cx='52' cy='52' r='42' fill='none' stroke='url(%23g)' stroke-width='13' stroke-linecap='round' stroke-dasharray='"
+			        & FORMAT ( _v * 263.89, "0.0" )
+			        & " 265' transform='rotate(-90 52 52)'/><text x='52' y='60.3' font-size='23' font-weight='600' text-anchor='middle' fill='%23FFFFFF'>"
+			        & FORMAT ( _v * 100, "0" )
+			        & "%25</text></svg>"
+			    )
+		displayFolder: 9 Pictures
+		lineageTag: 58dd742b-8292-5e15-a912-26a7965af27d
+		dataCategory: ImageUrl
+
+	/// Share of new lettings at social rent, the cheapest type
+	measure 'Pic Social Rent Ring' =
+			VAR _y = [Latest Lettings Year]
+			VAR _v = CALCULATE ( [Social Rent Share of Lettings %], dim_date[financial_year] = _y )
+			RETURN
+			    IF (
+			        ISBLANK ( _v ),
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'/>",
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 104 104' font-family='Segoe UI'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23FFD98F' stop-opacity='1'/><stop offset='1' stop-color='%23FFC457' stop-opacity='1'/></linearGradient></defs><circle cx='52' cy='52' r='42' fill='none' stroke='%235E4F8F' stroke-width='13'/><circle cx='52' cy='52' r='42' fill='none' stroke='url(%23g)' stroke-width='13' stroke-linecap='round' stroke-dasharray='"
+			        & FORMAT ( _v * 263.89, "0.0" )
+			        & " 265' transform='rotate(-90 52 52)'/><text x='52' y='55' font-size='22' font-weight='600' text-anchor='middle' fill='%23FFFFFF'>"
+			        & FORMAT ( _v * 100, "0" )
+			        & "%25</text><text x='52' y='69' font-size='10.5' text-anchor='middle' fill='%23DAD3EE'>social rent</text></svg>"
+			    )
+		displayFolder: 9 Pictures
+		lineageTag: 95f4c441-b6fe-506d-a2f8-5a4512bcb893
+		dataCategory: ImageUrl
+
+	/// The chosen council's pressure score on a dial
+	measure 'Pic Score Gauge' =
+			VAR _v = [Pressure Index 2024/25]
+			RETURN
+			    IF (
+			        ISBLANK ( _v ),
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'/>",
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 112 112' font-family='Segoe UI'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%23FFC457' stop-opacity='1'/><stop offset='1' stop-color='%23FFE0A3' stop-opacity='1'/></linearGradient></defs><g fill='none' stroke-width='11' stroke-linecap='round'><circle cx='56' cy='58' r='43' stroke='%235E4F8F' stroke-dasharray='180.1 300' transform='rotate(150 56 58)'/><circle cx='56' cy='58' r='43' stroke='url(%23g)' stroke-dasharray='"
+			        & FORMAT ( _v * 1.8012, "0.0" )
+			        & " 300' transform='rotate(150 56 58)'/></g><text x='56' y='66' font-size='33' font-weight='600' text-anchor='middle' fill='white'>"
+			        & FORMAT ( _v, "0" )
+			        & "</text><text x='56' y='86' font-size='11.5' text-anchor='middle' fill='%23D3CBEA'>out of 100</text></svg>"
+			    )
+		displayFolder: 9 Pictures
+		lineageTag: 5c51ae2d-e9b8-50e3-98a4-cd216bfc12d0
+		dataCategory: ImageUrl
+
+	/// The highest pressure score on a dial
+	measure 'Pic Top Score Gauge' =
+			VAR _v = [Top Pressure Score]
+			RETURN
+			    IF (
+			        ISBLANK ( _v ),
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'/>",
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 112 112' font-family='Segoe UI'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%23FFC457' stop-opacity='1'/><stop offset='1' stop-color='%23FFE0A3' stop-opacity='1'/></linearGradient></defs><g fill='none' stroke-width='11' stroke-linecap='round'><circle cx='56' cy='58' r='43' stroke='%235E4F8F' stroke-dasharray='180.1 300' transform='rotate(150 56 58)'/><circle cx='56' cy='58' r='43' stroke='url(%23g)' stroke-dasharray='"
+			        & FORMAT ( _v * 1.8012, "0.0" )
+			        & " 300' transform='rotate(150 56 58)'/></g><text x='56' y='66' font-size='33' font-weight='600' text-anchor='middle' fill='white'>"
+			        & FORMAT ( _v, "0" )
+			        & "</text><text x='56' y='86' font-size='11.5' text-anchor='middle' fill='%23D3CBEA'>out of 100</text></svg>"
+			    )
+		displayFolder: 9 Pictures
+		lineageTag: 0400e9a2-ab68-5e81-8ba5-b5438cb0628d
+		dataCategory: ImageUrl
+
+	/// New lettings each year. The darkest is the year shown
+	measure 'Pic Lettings Years' =
+			VAR _last = MAX ( fact_lettings[year_end] )
+			VAR _p =
+			    FILTER (
+			        ADDCOLUMNS (
+			            CALCULATETABLE ( VALUES ( fact_lettings[year_end] ), ALL ( dim_date ), ALL ( dim_region ), ALL ( dim_local_authority ) ),
+			            "@v", VAR _d = fact_lettings[year_end] RETURN CALCULATE ( [New Lettings], REMOVEFILTERS ( dim_date ), dim_date[date] = _d )
+			        ),
+			        NOT ISBLANK ( [@v] )
+			    )
+			VAR _max = MAXX ( _p, [@v] )
+			VAR _step = DIVIDE ( 150, COUNTROWS ( _p ) )
+			VAR _bars =
+			    CONCATENATEX (
+			        ADDCOLUMNS ( _p, "@k", VAR _y = fact_lettings[year_end] RETURN COUNTROWS ( FILTER ( _p, fact_lettings[year_end] < _y ) ) + 0, "@h", MAX ( 3, 68 * DIVIDE ( [@v], _max ) ) ),
+			        "<rect x='" & FORMAT ( [@k] * _step, "0.0" ) & "' y='" & FORMAT ( 68 - [@h], "0.0" ) & "' width='" & FORMAT ( _step * 0.66, "0.0" ) & "' height='" & FORMAT ( [@h], "0.0" ) & "' rx='2.5' fill='url(%23" & IF ( fact_lettings[year_end] = _last, "s", "n" ) & ")'/>",
+			        ""
+			    )
+			RETURN
+			    IF (
+			        ISBLANK ( _max ),
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'/>",
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 68' font-family='Segoe UI'><defs><linearGradient id='a' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23FFC457' stop-opacity='1'/><stop offset='1' stop-color='%23E58A12' stop-opacity='1'/></linearGradient><linearGradient id='s' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%239385E0' stop-opacity='1'/><stop offset='1' stop-color='%235B46B0' stop-opacity='1'/></linearGradient><linearGradient id='n' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23B9B0E6' stop-opacity='1'/><stop offset='1' stop-color='%238E82C9' stop-opacity='1'/></linearGradient></defs>"
+			        & _bars
+			        & "</svg>"
+			    )
+		displayFolder: 9 Pictures
+		lineageTag: b0206cea-44b4-506d-8ee0-b7a17a116627
+		dataCategory: ImageUrl
+
+	/// Social rent drawn against market rent
+	measure 'Pic Rent Pair' =
+			VAR _v = [Social Rent as % of Market]
+			RETURN
+			    IF (
+			        ISBLANK ( _v ),
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'/>",
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 68' font-family='Segoe UI'><defs><linearGradient id='a' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%23E58A12' stop-opacity='1'/><stop offset='1' stop-color='%23FFC457' stop-opacity='1'/></linearGradient><linearGradient id='s' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%235B46B0' stop-opacity='1'/><stop offset='1' stop-color='%239385E0' stop-opacity='1'/></linearGradient><linearGradient id='n' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%238E82C9' stop-opacity='1'/><stop offset='1' stop-color='%23B9B0E6' stop-opacity='1'/></linearGradient></defs><g font-size='11.5' fill='%235C566E'><text x='0' y='11'>Social rent</text><text x='0' y='47'>Market rent</text></g><rect y='17' width='160' height='12' rx='6' fill='%23E9E5F5'/><rect y='17' width='"
+			        & FORMAT ( MAX ( 12, 160 * MIN ( 1, _v ) ), "0.0" )
+			        & "' height='12' rx='6' fill='url(%23s)'/><rect y='53' width='160' height='12' rx='6' fill='%23E9E5F5'/><rect y='53' width='"
+			        & FORMAT ( 160, "0.0" )
+			        & "' height='12' rx='6' fill='url(%23n)'/></svg>"
+			    )
+		displayFolder: 9 Pictures
+		lineageTag: 175bb770-36ec-5bb5-9214-885fe962b577
+		dataCategory: ImageUrl
+
+	/// London's share of temporary accommodation against its share of all households
+	measure 'Pic London Pair' =
+			VAR _q = [Latest Homelessness Quarter]
+			VAR _v = [London Share of TA %]
+			VAR _l = CALCULATE ( SUM ( fact_homelessness_published[households_area_000] ), REMOVEFILTERS ( dim_region ), dim_region[region_name] = "London", dim_date[date] = _q )
+			VAR _e = CALCULATE ( SUM ( fact_homelessness_published[households_area_000] ), REMOVEFILTERS ( dim_region ), dim_region[is_england_total] = TRUE (), dim_date[date] = _q )
+			RETURN
+			    IF (
+			        ISBLANK ( _v ),
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'/>",
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 68' font-family='Segoe UI'><defs><linearGradient id='a' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%23E58A12' stop-opacity='1'/><stop offset='1' stop-color='%23FFC457' stop-opacity='1'/></linearGradient><linearGradient id='s' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%235B46B0' stop-opacity='1'/><stop offset='1' stop-color='%239385E0' stop-opacity='1'/></linearGradient><linearGradient id='n' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%238E82C9' stop-opacity='1'/><stop offset='1' stop-color='%23B9B0E6' stop-opacity='1'/></linearGradient></defs><g font-size='11.5' fill='%235C566E'><text x='0' y='11'>Temporary accommodation</text><text x='0' y='47'>All households</text></g><rect y='17' width='160' height='12' rx='6' fill='%23E9E5F5'/><rect y='17' width='"
+			        & FORMAT ( MAX ( 12, 160 * _v ), "0.0" )
+			        & "' height='12' rx='6' fill='url(%23a)'/><rect y='53' width='160' height='12' rx='6' fill='%23E9E5F5'/><rect y='53' width='"
+			        & FORMAT ( MAX ( 12, 160 * DIVIDE ( _l, _e ) ), "0.0" )
+			        & "' height='12' rx='6' fill='url(%23a)'/></svg>"
+			    )
+		displayFolder: 9 Pictures
+		lineageTag: 489a57ff-f487-5966-9fb3-5c9844e1e8ed
+		dataCategory: ImageUrl
+
+	/// One house for every home. The dark one is the home that came up for letting
+	measure 'Pic Relet Houses' =
+			VAR _n = MIN ( 50, ROUND ( DIVIDE ( 1, [Re-let Rate %] ), 0 ) )
+			VAR _cols = IF ( _n <= 30, 10, 13 )
+			VAR _houses =
+			    CONCATENATEX (
+			        GENERATESERIES ( 0, _n - 1 ),
+			        "<path fill='" & IF ( [Value] = 0, "%235B46B0", "%23CFC7EF" ) & "' d='M" & MOD ( [Value], _cols ) * 14.5 + 1 & "," & INT ( [Value] / _cols ) * 17 + 12 & "l5.5,-4.7 5.5,4.7v5.3a1,1 0 0 1 -1,1h-9a1,1 0 0 1 -1,-1z'/>",
+			        ""
+			    )
+			RETURN
+			    IF (
+			        ISBLANK ( [Re-let Rate %] ),
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'/>",
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 190 68' font-family='Segoe UI'>"
+			        & _houses
+			        & "</svg>"
+			    )
+		displayFolder: 9 Pictures
+		lineageTag: 27c6829e-4762-5615-86bb-52336f538dfd
+		dataCategory: ImageUrl
+
+	/// How many councils have each rate of temporary accommodation. The last bar is 18.75 or more
+	measure 'Pic Spread Rate' =
+			VAR _me = [TA per 1,000 Households]
+			VAR _all = ADDCOLUMNS ( ALLNOBLANKROW ( dim_local_authority[la_code] ), "@v", VAR _c = dim_local_authority[la_code] RETURN CALCULATE ( [TA per 1,000 Households], REMOVEFILTERS ( dim_region ), REMOVEFILTERS ( dim_local_authority ), dim_local_authority[la_code] = _c ) )
+			VAR _b = SELECTCOLUMNS ( FILTER ( _all, NOT ISBLANK ( [@v] ) ), "@k", MIN ( 15, INT ( [@v] / 1.25 ) ) )
+			VAR _t = ADDCOLUMNS ( GENERATESERIES ( 0, 15 ), "@n", VAR _k = [Value] RETURN COUNTROWS ( FILTER ( _b, [@k] = _k ) ) + 0 )
+			VAR _max = MAXX ( _t, [@n] )
+			VAR _mine = MIN ( 15, INT ( _me / 1.25 ) )
+			VAR _hot = IF ( HASONEVALUE ( dim_local_authority[la_code] ) || SELECTEDVALUE ( dim_local_authority[region_name], SELECTEDVALUE ( dim_region[region_name] ) ) = "London", "a", "s" )
+			VAR _bars =
+			    CONCATENATEX (
+			        ADDCOLUMNS ( _t, "@h", MAX ( 2.5, 46 * DIVIDE ( [@n], _max ) ) ),
+			        "<rect x='" & FORMAT ( [Value] * 10.000, "0.0" ) & "' y='" & FORMAT ( 50 - [@h], "0.0" ) & "' width='7.4' height='" & FORMAT ( [@h], "0.0" ) & "' rx='2.5' fill='url(%23" & IF ( [Value] = _mine, _hot, "n" ) & ")'" & IF ( [Value] = _mine, "", " opacity='.55'" ) & "/>",
+			        ""
+			    )
+			VAR _x = ( _mine + 0.5 ) * 10.000 - 1.3
+			VAR _who = IF ( HASONEVALUE ( dim_local_authority[la_code] ), "This council", IF ( SELECTEDVALUE ( dim_local_authority[region_name], SELECTEDVALUE ( dim_region[region_name] ) ) = "London", "London", IF ( ISFILTERED ( dim_region ), "This region", "England" ) ) )
+			RETURN
+			    IF (
+			        ISBLANK ( _me ),
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'/>",
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 72' font-family='Segoe UI'><defs><linearGradient id='a' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23FFC457' stop-opacity='1'/><stop offset='1' stop-color='%23E58A12' stop-opacity='1'/></linearGradient><linearGradient id='s' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%239385E0' stop-opacity='1'/><stop offset='1' stop-color='%235B46B0' stop-opacity='1'/></linearGradient><linearGradient id='n' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23B9B0E6' stop-opacity='1'/><stop offset='1' stop-color='%238E82C9' stop-opacity='1'/></linearGradient></defs>"
+			        & _bars
+			        & "<path d='M"
+			        & FORMAT ( _x - 4, "0.0" )
+			        & ",60l4,-6 4,6z' fill='%231F1A2E'/><text y='67' x='"
+			        & FORMAT ( IF ( _x > 80, _x - 9, _x + 9 ), "0.0" )
+			        & "' text-anchor='"
+			        & IF ( _x > 80, "end", "start" )
+			        & "' font-size='11.5' fill='%235C566E'>"
+			        & _who
+			        & "</text></svg>"
+			    )
+		displayFolder: 9 Pictures
+		lineageTag: 4b7f2bee-421e-5172-bc7c-a814e4874df7
+		dataCategory: ImageUrl
+
+	/// How many councils have each rate of households owed help. The last bar is 22.5 or more
+	measure 'Pic Spread Duty' =
+			VAR _me = [Owed a Duty per 1,000 Households]
+			VAR _all = ADDCOLUMNS ( ALLNOBLANKROW ( dim_local_authority[la_code] ), "@v", VAR _c = dim_local_authority[la_code] RETURN CALCULATE ( [Owed a Duty per 1,000 Households], REMOVEFILTERS ( dim_region ), REMOVEFILTERS ( dim_local_authority ), dim_local_authority[la_code] = _c ) )
+			VAR _b = SELECTCOLUMNS ( FILTER ( _all, NOT ISBLANK ( [@v] ) ), "@k", MIN ( 15, INT ( [@v] / 1.5 ) ) )
+			VAR _t = ADDCOLUMNS ( GENERATESERIES ( 0, 15 ), "@n", VAR _k = [Value] RETURN COUNTROWS ( FILTER ( _b, [@k] = _k ) ) + 0 )
+			VAR _max = MAXX ( _t, [@n] )
+			VAR _mine = MIN ( 15, INT ( _me / 1.5 ) )
+			VAR _hot = IF ( HASONEVALUE ( dim_local_authority[la_code] ) || SELECTEDVALUE ( dim_local_authority[region_name], SELECTEDVALUE ( dim_region[region_name] ) ) = "London", "a", "s" )
+			VAR _bars =
+			    CONCATENATEX (
+			        ADDCOLUMNS ( _t, "@h", MAX ( 2.5, 46 * DIVIDE ( [@n], _max ) ) ),
+			        "<rect x='" & FORMAT ( [Value] * 10.000, "0.0" ) & "' y='" & FORMAT ( 50 - [@h], "0.0" ) & "' width='7.4' height='" & FORMAT ( [@h], "0.0" ) & "' rx='2.5' fill='url(%23" & IF ( [Value] = _mine, _hot, "n" ) & ")'" & IF ( [Value] = _mine, "", " opacity='.55'" ) & "/>",
+			        ""
+			    )
+			VAR _x = ( _mine + 0.5 ) * 10.000 - 1.3
+			VAR _who = IF ( HASONEVALUE ( dim_local_authority[la_code] ), "This council", IF ( SELECTEDVALUE ( dim_local_authority[region_name], SELECTEDVALUE ( dim_region[region_name] ) ) = "London", "London", IF ( ISFILTERED ( dim_region ), "This region", "England" ) ) )
+			RETURN
+			    IF (
+			        ISBLANK ( _me ),
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'/>",
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 72' font-family='Segoe UI'><defs><linearGradient id='a' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23FFC457' stop-opacity='1'/><stop offset='1' stop-color='%23E58A12' stop-opacity='1'/></linearGradient><linearGradient id='s' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%239385E0' stop-opacity='1'/><stop offset='1' stop-color='%235B46B0' stop-opacity='1'/></linearGradient><linearGradient id='n' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23B9B0E6' stop-opacity='1'/><stop offset='1' stop-color='%238E82C9' stop-opacity='1'/></linearGradient></defs>"
+			        & _bars
+			        & "<path d='M"
+			        & FORMAT ( _x - 4, "0.0" )
+			        & ",60l4,-6 4,6z' fill='%231F1A2E'/><text y='67' x='"
+			        & FORMAT ( IF ( _x > 80, _x - 9, _x + 9 ), "0.0" )
+			        & "' text-anchor='"
+			        & IF ( _x > 80, "end", "start" )
+			        & "' font-size='11.5' fill='%235C566E'>"
+			        & _who
+			        & "</text></svg>"
+			    )
+		displayFolder: 9 Pictures
+		lineageTag: 72e271cc-4efb-521e-8b6a-9704a369f81f
+		dataCategory: ImageUrl
+
+	/// How many councils have each rate of new lettings. The last bar is 22.5 or more
+	measure 'Pic Spread Lettings' =
+			VAR _me = [Lettings per 1,000 Households]
+			VAR _all = ADDCOLUMNS ( ALLNOBLANKROW ( dim_local_authority[la_code] ), "@v", VAR _c = dim_local_authority[la_code] RETURN CALCULATE ( [Lettings per 1,000 Households], REMOVEFILTERS ( dim_region ), REMOVEFILTERS ( dim_local_authority ), dim_local_authority[la_code] = _c ) )
+			VAR _b = SELECTCOLUMNS ( FILTER ( _all, NOT ISBLANK ( [@v] ) ), "@k", MIN ( 15, INT ( [@v] / 1.5 ) ) )
+			VAR _t = ADDCOLUMNS ( GENERATESERIES ( 0, 15 ), "@n", VAR _k = [Value] RETURN COUNTROWS ( FILTER ( _b, [@k] = _k ) ) + 0 )
+			VAR _max = MAXX ( _t, [@n] )
+			VAR _mine = MIN ( 15, INT ( _me / 1.5 ) )
+			VAR _hot = IF ( HASONEVALUE ( dim_local_authority[la_code] ) || SELECTEDVALUE ( dim_local_authority[region_name], SELECTEDVALUE ( dim_region[region_name] ) ) = "London", "a", "s" )
+			VAR _bars =
+			    CONCATENATEX (
+			        ADDCOLUMNS ( _t, "@h", MAX ( 2.5, 46 * DIVIDE ( [@n], _max ) ) ),
+			        "<rect x='" & FORMAT ( [Value] * 10.000, "0.0" ) & "' y='" & FORMAT ( 50 - [@h], "0.0" ) & "' width='7.4' height='" & FORMAT ( [@h], "0.0" ) & "' rx='2.5' fill='url(%23" & IF ( [Value] = _mine, _hot, "n" ) & ")'" & IF ( [Value] = _mine, "", " opacity='.55'" ) & "/>",
+			        ""
+			    )
+			VAR _x = ( _mine + 0.5 ) * 10.000 - 1.3
+			VAR _who = IF ( HASONEVALUE ( dim_local_authority[la_code] ), "This council", IF ( SELECTEDVALUE ( dim_local_authority[region_name], SELECTEDVALUE ( dim_region[region_name] ) ) = "London", "London", IF ( ISFILTERED ( dim_region ), "This region", "England" ) ) )
+			RETURN
+			    IF (
+			        ISBLANK ( _me ),
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'/>",
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 72' font-family='Segoe UI'><defs><linearGradient id='a' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23FFC457' stop-opacity='1'/><stop offset='1' stop-color='%23E58A12' stop-opacity='1'/></linearGradient><linearGradient id='s' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%239385E0' stop-opacity='1'/><stop offset='1' stop-color='%235B46B0' stop-opacity='1'/></linearGradient><linearGradient id='n' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23B9B0E6' stop-opacity='1'/><stop offset='1' stop-color='%238E82C9' stop-opacity='1'/></linearGradient></defs>"
+			        & _bars
+			        & "<path d='M"
+			        & FORMAT ( _x - 4, "0.0" )
+			        & ",60l4,-6 4,6z' fill='%231F1A2E'/><text y='67' x='"
+			        & FORMAT ( IF ( _x > 80, _x - 9, _x + 9 ), "0.0" )
+			        & "' text-anchor='"
+			        & IF ( _x > 80, "end", "start" )
+			        & "' font-size='11.5' fill='%235C566E'>"
+			        & _who
+			        & "</text></svg>"
+			    )
+		displayFolder: 9 Pictures
+		lineageTag: afcf4924-980b-543e-a0e6-f690f30927a9
+		dataCategory: ImageUrl
+
+	/// How many councils have each rate of social homes. The last bar is 375 or more
+	measure 'Pic Spread Homes' =
+			VAR _me = [Social Homes per 1,000 Households]
+			VAR _all = ADDCOLUMNS ( ALLNOBLANKROW ( dim_local_authority[la_code] ), "@v", VAR _c = dim_local_authority[la_code] RETURN CALCULATE ( [Social Homes per 1,000 Households], REMOVEFILTERS ( dim_region ), REMOVEFILTERS ( dim_local_authority ), dim_local_authority[la_code] = _c ) )
+			VAR _b = SELECTCOLUMNS ( FILTER ( _all, NOT ISBLANK ( [@v] ) ), "@k", MIN ( 15, INT ( [@v] / 25 ) ) )
+			VAR _t = ADDCOLUMNS ( GENERATESERIES ( 0, 15 ), "@n", VAR _k = [Value] RETURN COUNTROWS ( FILTER ( _b, [@k] = _k ) ) + 0 )
+			VAR _max = MAXX ( _t, [@n] )
+			VAR _mine = MIN ( 15, INT ( _me / 25 ) )
+			VAR _hot = IF ( HASONEVALUE ( dim_local_authority[la_code] ) || SELECTEDVALUE ( dim_local_authority[region_name], SELECTEDVALUE ( dim_region[region_name] ) ) = "London", "a", "s" )
+			VAR _bars =
+			    CONCATENATEX (
+			        ADDCOLUMNS ( _t, "@h", MAX ( 2.5, 46 * DIVIDE ( [@n], _max ) ) ),
+			        "<rect x='" & FORMAT ( [Value] * 10.000, "0.0" ) & "' y='" & FORMAT ( 50 - [@h], "0.0" ) & "' width='7.4' height='" & FORMAT ( [@h], "0.0" ) & "' rx='2.5' fill='url(%23" & IF ( [Value] = _mine, _hot, "n" ) & ")'" & IF ( [Value] = _mine, "", " opacity='.55'" ) & "/>",
+			        ""
+			    )
+			VAR _x = ( _mine + 0.5 ) * 10.000 - 1.3
+			VAR _who = IF ( HASONEVALUE ( dim_local_authority[la_code] ), "This council", IF ( SELECTEDVALUE ( dim_local_authority[region_name], SELECTEDVALUE ( dim_region[region_name] ) ) = "London", "London", IF ( ISFILTERED ( dim_region ), "This region", "England" ) ) )
+			RETURN
+			    IF (
+			        ISBLANK ( _me ),
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'/>",
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 72' font-family='Segoe UI'><defs><linearGradient id='a' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23FFC457' stop-opacity='1'/><stop offset='1' stop-color='%23E58A12' stop-opacity='1'/></linearGradient><linearGradient id='s' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%239385E0' stop-opacity='1'/><stop offset='1' stop-color='%235B46B0' stop-opacity='1'/></linearGradient><linearGradient id='n' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23B9B0E6' stop-opacity='1'/><stop offset='1' stop-color='%238E82C9' stop-opacity='1'/></linearGradient></defs>"
+			        & _bars
+			        & "<path d='M"
+			        & FORMAT ( _x - 4, "0.0" )
+			        & ",60l4,-6 4,6z' fill='%231F1A2E'/><text y='67' x='"
+			        & FORMAT ( IF ( _x > 80, _x - 9, _x + 9 ), "0.0" )
+			        & "' text-anchor='"
+			        & IF ( _x > 80, "end", "start" )
+			        & "' font-size='11.5' fill='%235C566E'>"
+			        & _who
+			        & "</text></svg>"
+			    )
+		displayFolder: 9 Pictures
+		lineageTag: 8f056b95-8cb6-5dc2-8688-1161232a28f9
+		dataCategory: ImageUrl
+
+	/// Social rent (filled dot) joined to market rent (open dot)
+	measure 'Pic Rent Dumbbell' =
+			VAR _s = [Avg Social Re-let Rent]
+			VAR _m = [Avg Market Rent]
+			VAR _top = MAXX ( ALLSELECTED ( dim_region[region_name] ), [Avg Market Rent] )
+			VAR _x1 = 44 + 550 * DIVIDE ( _s, _top )
+			VAR _x2 = 44 + 550 * DIVIDE ( _m, _top )
+			VAR _l = SELECTEDVALUE ( dim_region[region_name] ) = "London"
+			RETURN
+			    IF (
+			        ISBLANK ( _m ),
+			        BLANK (),
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 650 26' font-family='Segoe UI'><defs><linearGradient id='a' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%23E58A12' stop-opacity='1'/><stop offset='1' stop-color='%23FFC457' stop-opacity='1'/></linearGradient><linearGradient id='s' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%235B46B0' stop-opacity='1'/><stop offset='1' stop-color='%239385E0' stop-opacity='1'/></linearGradient><linearGradient id='n' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%238E82C9' stop-opacity='1'/><stop offset='1' stop-color='%23B9B0E6' stop-opacity='1'/></linearGradient></defs><rect x='"
+			        & FORMAT ( _x1, "0.0" )
+			        & "' y='9' width='"
+			        & FORMAT ( _x2 - _x1, "0.0" )
+			        & "' height='8' rx='4' fill='url(%23"
+			        & IF ( _l, "a", "n" )
+			        & ")' opacity='.75'/><circle cx='"
+			        & FORMAT ( _x1, "0.0" )
+			        & "' cy='13' r='8' fill='"
+			        & IF ( _l, "%23E58A12", "%235B46B0" )
+			        & "'/><circle cx='"
+			        & FORMAT ( _x2, "0.0" )
+			        & "' cy='13' r='7' fill='white' stroke='"
+			        & IF ( _l, "%23E58A12", "%235B46B0" )
+			        & "' stroke-width='2.5'/><g font-size='13.5' font-weight='600' fill='%231F1A2E'><text x='"
+			        & FORMAT ( _x1 - 14, "0.0" )
+			        & "' y='18' text-anchor='end'>£"
+			        & FORMAT ( _s, "0" )
+			        & "</text><text x='"
+			        & FORMAT ( _x2 + 14, "0.0" )
+			        & "' y='18'>£"
+			        & FORMAT ( _m, "0" )
+			        & "</text></g></svg>"
+			    )
+		displayFolder: 9 Pictures
+		lineageTag: ac50ec26-7eca-5b2c-adb0-f242b763a651
+		dataCategory: ImageUrl
+
+	/// Social and market rent for the chosen council, with the weekly difference
+	measure 'Pic Profile Rent' =
+			VAR _s = [Avg Social Re-let Rent]
+			VAR _m = [Avg Market Rent]
+			VAR _w = MAX ( 30, 540 * DIVIDE ( _s, MAX ( _s, _m ) ) )
+			VAR _mw = MAX ( 30, 540 * DIVIDE ( _m, MAX ( _s, _m ) ) )
+			RETURN
+			    IF (
+			        ISBLANK ( _m ),
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'/>",
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 220' font-family='Segoe UI'><defs><linearGradient id='a' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%23E58A12' stop-opacity='1'/><stop offset='1' stop-color='%23FFC457' stop-opacity='1'/></linearGradient><linearGradient id='s' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%235B46B0' stop-opacity='1'/><stop offset='1' stop-color='%239385E0' stop-opacity='1'/></linearGradient><linearGradient id='n' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%238E82C9' stop-opacity='1'/><stop offset='1' stop-color='%23B9B0E6' stop-opacity='1'/></linearGradient></defs><g font-size='15' fill='%235C566E'><text x='0' y='20'>Social rent</text><text x='0' y='96'>Market rent</text></g><rect y='34' width='540' height='16' rx='8' fill='%23E9E5F5'/><rect y='34' width='"
+			        & FORMAT ( _w, "0.0" )
+			        & "' height='16' rx='8' fill='url(%23a)'/><rect y='110' width='"
+			        & FORMAT ( _mw, "0.0" )
+			        & "' height='16' rx='8' fill='url(%23n)'/><g font-size='17' font-weight='600' fill='%231F1A2E' text-anchor='end'><text x='540' y='20'>£"
+			        & FORMAT ( _s, "0" )
+			        & " a week</text><text x='540' y='96'>£"
+			        & FORMAT ( _m, "0" )
+			        & " a week</text></g><rect y='164' width='540' height='42' rx='13' fill='%23FFF1D6'/><text x='270' y='190.5' font-size='15.5' font-weight='600' text-anchor='middle' fill='%237A4A05'>"
+			        & IF ( _m >= _s, "Social rent saves £" & FORMAT ( _m - _s, "0" ) & " a week", "Social rent costs £" & FORMAT ( _s - _m, "0" ) & " a week more" )
+			        & "</text></svg>"
+			    )
+		displayFolder: 9 Pictures
+		lineageTag: 036281e2-23cb-5ba2-a66e-27081621dc26
+		dataCategory: ImageUrl
+
+	/// The chosen council's rate against its region and England
+	measure 'Pic Profile Rate' =
+			VAR _c = [TA per 1,000 Households]
+			VAR _r = [TA per 1,000 (Region)]
+			VAR _e = [TA per 1,000 (England)]
+			VAR _top = MAX ( _c, MAX ( _r, _e ) )
+			RETURN
+			    IF (
+			        ISBLANK ( _c ),
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'/>",
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 750 220' font-family='Segoe UI'><defs><linearGradient id='a' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%23E58A12' stop-opacity='1'/><stop offset='1' stop-color='%23FFC457' stop-opacity='1'/></linearGradient><linearGradient id='s' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%235B46B0' stop-opacity='1'/><stop offset='1' stop-color='%239385E0' stop-opacity='1'/></linearGradient><linearGradient id='n' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%238E82C9' stop-opacity='1'/><stop offset='1' stop-color='%23B9B0E6' stop-opacity='1'/></linearGradient></defs><text x='0' y='18' font-size='15' fill='%235C566E'>"
+			        & [Selection Label]
+			        & "</text><text x='745' y='18' font-size='19' font-weight='600' text-anchor='end' fill='%231F1A2E'>"
+			        & FORMAT ( _c, "0.0" )
+			        & "</text><rect y='32' width='745' height='16' rx='8' fill='%23E9E5F5'/><rect y='32' width='"
+			        & FORMAT ( MAX ( 16, 745 * DIVIDE ( _c, _top ) ), "0.0" )
+			        & "' height='16' rx='8' fill='url(%23a)'/><text x='0' y='92' font-size='15' fill='%235C566E'>"
+			        & SELECTEDVALUE ( dim_local_authority[region_name], "Its region" )
+			        & "</text><text x='745' y='92' font-size='19' font-weight='600' text-anchor='end' fill='%231F1A2E'>"
+			        & FORMAT ( _r, "0.0" )
+			        & "</text><rect y='106' width='745' height='16' rx='8' fill='%23E9E5F5'/><rect y='106' width='"
+			        & FORMAT ( MAX ( 16, 745 * DIVIDE ( _r, _top ) ), "0.0" )
+			        & "' height='16' rx='8' fill='url(%23n)'/><text x='0' y='166' font-size='15' fill='%235C566E'>England</text><text x='745' y='166' font-size='19' font-weight='600' text-anchor='end' fill='%231F1A2E'>"
+			        & FORMAT ( _e, "0.0" )
+			        & "</text><rect y='180' width='745' height='16' rx='8' fill='%23E9E5F5'/><rect y='180' width='"
+			        & FORMAT ( MAX ( 16, 745 * DIVIDE ( _e, _top ) ), "0.0" )
+			        & "' height='16' rx='8' fill='url(%23s)'/></svg>"
+			    )
+		displayFolder: 9 Pictures
+		lineageTag: 8f21d3b1-fc1e-502a-a0f6-ec67e897a0be
+		dataCategory: ImageUrl
+
+	/// One hexagon per council, coloured by the chosen measure. London is outlined in amber
+	measure 'Pic Hex Map' =
+			VAR _m = SELECTEDVALUE ( map_metric[metric], "Homelessness" )
+			VAR _b1 = SWITCH ( _m, "Homelessness", 1, "Pressure score", 20, "New lettings", 6, "Social homes", 100, "Rent gap", 40 )
+			VAR _b2 = SWITCH ( _m, "Homelessness", 2.5, "Pressure score", 40, "New lettings", 9, "Social homes", 140, "Rent gap", 50 )
+			VAR _b3 = SWITCH ( _m, "Homelessness", 5, "Pressure score", 60, "New lettings", 12, "Social homes", 180, "Rent gap", 60 )
+			VAR _b4 = SWITCH ( _m, "Homelessness", 15, "Pressure score", 80, "New lettings", 15, "Social homes", 240, "Rent gap", 70 )
+			VAR _in = VALUES ( dim_local_authority[la_code] )
+			VAR _few = COUNTROWS ( _in ) < COUNTROWS ( ALLNOBLANKROW ( dim_local_authority ) )
+			VAR _v =
+			    ADDCOLUMNS (
+			        ALLNOBLANKROW ( dim_local_authority[la_code], dim_local_authority[map_x], dim_local_authority[map_y], dim_local_authority[is_london] ),
+			        "@x", ( dim_local_authority[map_x] + 1 ) * 9.3,
+			        "@y", 530.3 - ( dim_local_authority[map_y] + 1 ) * 16.1,
+			        "@v", VAR _c = dim_local_authority[la_code] RETURN CALCULATE ( [Map Value], REMOVEFILTERS ( dim_region ), REMOVEFILTERS ( dim_local_authority ), dim_local_authority[la_code] = _c )
+			    )
+			VAR _h = ADDCOLUMNS ( _v, "@b", SWITCH ( TRUE (), ISBLANK ( [@v] ), 0, [@v] < _b1, 1, [@v] < _b2, 2, [@v] < _b3, 3, [@v] < _b4, 4, 5 ) )
+			VAR _lon = FILTER ( _h, dim_local_authority[is_london] )
+			VAR _lk = SELECTCOLUMNS ( _lon, "@a", dim_local_authority[map_x], "@b", dim_local_authority[map_y] )
+			VAR _e0 = CONCATENATEX ( FILTER ( _lon, NOT ( dim_local_authority[map_x] + 2, dim_local_authority[map_y] + 0 ) IN _lk ), "M" & FORMAT ( [@x] + 9.30, "0.0" ) & "," & FORMAT ( [@y] + -5.37, "0.0" ) & "l0.00,10.74", "" )
+			VAR _e1 = CONCATENATEX ( FILTER ( _lon, NOT ( dim_local_authority[map_x] + -2, dim_local_authority[map_y] + 0 ) IN _lk ), "M" & FORMAT ( [@x] + -9.30, "0.0" ) & "," & FORMAT ( [@y] + -5.37, "0.0" ) & "l0.00,10.74", "" )
+			VAR _e2 = CONCATENATEX ( FILTER ( _lon, NOT ( dim_local_authority[map_x] + 1, dim_local_authority[map_y] + 1 ) IN _lk ), "M" & FORMAT ( [@x] + 0.00, "0.0" ) & "," & FORMAT ( [@y] + -10.74, "0.0" ) & "l9.30,5.37", "" )
+			VAR _e3 = CONCATENATEX ( FILTER ( _lon, NOT ( dim_local_authority[map_x] + -1, dim_local_authority[map_y] + 1 ) IN _lk ), "M" & FORMAT ( [@x] + 0.00, "0.0" ) & "," & FORMAT ( [@y] + -10.74, "0.0" ) & "l-9.30,5.37", "" )
+			VAR _e4 = CONCATENATEX ( FILTER ( _lon, NOT ( dim_local_authority[map_x] + 1, dim_local_authority[map_y] + -1 ) IN _lk ), "M" & FORMAT ( [@x] + 9.30, "0.0" ) & "," & FORMAT ( [@y] + 5.37, "0.0" ) & "l-9.30,5.37", "" )
+			VAR _e5 = CONCATENATEX ( FILTER ( _lon, NOT ( dim_local_authority[map_x] + -1, dim_local_authority[map_y] + -1 ) IN _lk ), "M" & FORMAT ( [@x] + -9.30, "0.0" ) & "," & FORMAT ( [@y] + 5.37, "0.0" ) & "l9.30,5.37", "" )
+			VAR _p0 = CONCATENATEX ( FILTER ( _h, [@b] = 0 ), "M" & FORMAT ( [@x], "0.0" ) & "," & FORMAT ( [@y] - 10.2, "0.0" ) & "l8.83,5.10v10.20l-8.83,5.10l-8.83,-5.10v-10.20z", "" )
+			VAR _p1 = CONCATENATEX ( FILTER ( _h, [@b] = 1 ), "M" & FORMAT ( [@x], "0.0" ) & "," & FORMAT ( [@y] - 10.2, "0.0" ) & "l8.83,5.10v10.20l-8.83,5.10l-8.83,-5.10v-10.20z", "" )
+			VAR _p2 = CONCATENATEX ( FILTER ( _h, [@b] = 2 ), "M" & FORMAT ( [@x], "0.0" ) & "," & FORMAT ( [@y] - 10.2, "0.0" ) & "l8.83,5.10v10.20l-8.83,5.10l-8.83,-5.10v-10.20z", "" )
+			VAR _p3 = CONCATENATEX ( FILTER ( _h, [@b] = 3 ), "M" & FORMAT ( [@x], "0.0" ) & "," & FORMAT ( [@y] - 10.2, "0.0" ) & "l8.83,5.10v10.20l-8.83,5.10l-8.83,-5.10v-10.20z", "" )
+			VAR _p4 = CONCATENATEX ( FILTER ( _h, [@b] = 4 ), "M" & FORMAT ( [@x], "0.0" ) & "," & FORMAT ( [@y] - 10.2, "0.0" ) & "l8.83,5.10v10.20l-8.83,5.10l-8.83,-5.10v-10.20z", "" )
+			VAR _p5 = CONCATENATEX ( FILTER ( _h, [@b] = 5 ), "M" & FORMAT ( [@x], "0.0" ) & "," & FORMAT ( [@y] - 10.2, "0.0" ) & "l8.83,5.10v10.20l-8.83,5.10l-8.83,-5.10v-10.20z", "" )
+			VAR _fade = IF ( _few, CONCATENATEX ( FILTER ( _h, NOT dim_local_authority[la_code] IN _in ), "M" & FORMAT ( [@x], "0.0" ) & "," & FORMAT ( [@y] - 10.9, "0.0" ) & "l9.44,5.45v10.90l-9.44,5.45l-9.44,-5.45v-10.90z", "" ), "" )
+			VAR _ring = IF ( COUNTROWS ( _in ) = 1, CONCATENATEX ( FILTER ( _h, dim_local_authority[la_code] IN _in ), "M" & FORMAT ( [@x], "0.0" ) & "," & FORMAT ( [@y] - 11.6, "0.0" ) & "l10.05,5.80v11.60l-10.05,5.80l-10.05,-5.80v-11.60z", "" ), "" )
+			RETURN
+			    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 498 532' font-family='Segoe UI'><g stroke='white' stroke-width='1.1'><path d='"
+			        & _p0
+			        & "' fill='%23DAD8E0'/><path d='"
+			        & _p1
+			        & "' fill='%23E4DFF7'/><path d='"
+			        & _p2
+			        & "' fill='%23BFB4EC'/><path d='"
+			        & _p3
+			        & "' fill='%239081D8'/><path d='"
+			        & _p4
+			        & "' fill='%235D48B4'/><path d='"
+			        & _p5
+			        & "' fill='%232F1F6B'/></g><path d='"
+			        & _fade
+			        & "' fill='white' fill-opacity='.72'/><path d='"
+			        & _e0 & _e1 & _e2 & _e3 & _e4 & _e5
+			        & "' fill='none' stroke='%23E58A12' stroke-width='2.8' stroke-linecap='round'/><path d='"
+			        & _ring
+			        & "' fill='none' stroke='%231F1A2E' stroke-width='5'/><path d='"
+			        & _ring
+			        & "' fill='none' stroke='%23FFC457' stroke-width='2.6'/><path d='M352,488l6.93,4.00v8.00l-6.93,4.00l-6.93,-4.00v-8.00z' fill='none' stroke='%23E58A12' stroke-width='2.4'/><text x='366' y='500.5' font-size='13' fill='%235C566E'>London</text></svg>"
+		displayFolder: 9 Pictures
+		lineageTag: 60ca8841-aa1c-5fb6-b7e9-4266141831cc
+		dataCategory: ImageUrl
+
+	/// Picture of the map key, drawn to match the chosen measure
+	measure 'Map Legend' =
+			VAR _m = SELECTEDVALUE ( map_metric[metric], "Homelessness" )
+			VAR _l0 = SWITCH ( _m, "Homelessness", "Under 1", "Pressure score", "Under 20", "New lettings", "Under 6", "Social homes", "Under 100", "Rent gap", "Under 40%25" )
+			VAR _l1 = SWITCH ( _m, "Homelessness", "1 to 2.5", "Pressure score", "20 to 40", "New lettings", "6 to 9", "Social homes", "100 to 140", "Rent gap", "40%25 to 50%25" )
+			VAR _l2 = SWITCH ( _m, "Homelessness", "2.5 to 5", "Pressure score", "40 to 60", "New lettings", "9 to 12", "Social homes", "140 to 180", "Rent gap", "50%25 to 60%25" )
+			VAR _l3 = SWITCH ( _m, "Homelessness", "5 to 15", "Pressure score", "60 to 80", "New lettings", "12 to 15", "Social homes", "180 to 240", "Rent gap", "60%25 to 70%25" )
+			VAR _l4 = SWITCH ( _m, "Homelessness", "15 or more", "Pressure score", "80 or more", "New lettings", "15 or more", "Social homes", "240 or more", "Rent gap", "70%25 or more" )
+			RETURN
+			    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 592 34' font-family='Segoe UI'><g font-size='12.5' fill='%235C566E'><rect x='0' y='2' width='98' height='10' rx='5' fill='%23E4DFF7'/><text x='0' y='28'>"
+			        & _l0
+			        & "</text><rect x='104' y='2' width='98' height='10' rx='5' fill='%23BFB4EC'/><text x='104' y='28'>"
+			        & _l1
+			        & "</text><rect x='208' y='2' width='98' height='10' rx='5' fill='%239081D8'/><text x='208' y='28'>"
+			        & _l2
+			        & "</text><rect x='312' y='2' width='98' height='10' rx='5' fill='%235D48B4'/><text x='312' y='28'>"
+			        & _l3
+			        & "</text><rect x='416' y='2' width='98' height='10' rx='5' fill='%232F1F6B'/><text x='416' y='28'>"
+			        & _l4
+			        & "</text><rect x='520' y='2' width='72' height='10' rx='5' fill='%23DAD8E0'/><text x='520' y='28'>No data</text></g></svg>"
+		displayFolder: 9 Pictures
+		lineageTag: e1bc8c8e-3566-558c-abfc-056d714a4c29
+		dataCategory: ImageUrl
+
+	/// The big number in the box on the map
+	measure 'Map Callout Value' =
+			VAR _m = SELECTEDVALUE ( map_metric[metric], "Homelessness" )
+			VAR _v = [Map Value]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        _m = "Pressure score" && NOT HASONEVALUE ( dim_local_authority[la_code] ), FORMAT ( [Top Pressure Score], "0" ),
+			        ISBLANK ( _v ), "No data",
+			        _m = "Rent gap", FORMAT ( _v / 100, "0%" ),
+			        _m IN { "Pressure score", "Social homes" }, FORMAT ( _v, "0" ),
+			        FORMAT ( _v, "0.0" )
+			    )
+		displayFolder: 8 Map
+		lineageTag: 5974df6e-7e05-5398-8ae6-cea560c9bfcc
+
+	/// Says what the big number on the map is, and where a chosen council ranks
+	measure 'Map Callout Note' =
+			VAR _m = SELECTEDVALUE ( map_metric[metric], "Homelessness" )
+			VAR _me = [Map Value]
+			VAR _all = ADDCOLUMNS ( ALLNOBLANKROW ( dim_local_authority[la_code] ), "@v", VAR _c = dim_local_authority[la_code] RETURN CALCULATE ( [Map Value], REMOVEFILTERS ( dim_region ), REMOVEFILTERS ( dim_local_authority ), dim_local_authority[la_code] = _c ) )
+			VAR _has = FILTER ( _all, NOT ISBLANK ( [@v] ) )
+			VAR _unit = SWITCH ( _m, "Pressure score", "out of 100", "Rent gap", "of market rent", "per 1,000 households" )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        _m = "Pressure score" && NOT HASONEVALUE ( dim_local_authority[la_code] ), "highest score, " & [Top Pressure Council],
+			        ISBLANK ( _me ), "for this measure",
+			        HASONEVALUE ( dim_local_authority[la_code] ), _unit & ". Number " & COUNTROWS ( FILTER ( _has, [@v] > _me ) ) + 1 & " of " & COUNTROWS ( _has ) & " councils",
+			        _unit
+			    )
+		displayFolder: 8 Map
+		lineageTag: 2539d12d-1cce-5162-9f9c-1a61d1673ed8
+
+	/// Share of social homes re-let, with a figure for the England row too
+	measure 'Re-let Rate incl England' = IF ( SELECTEDVALUE ( dim_region[is_england_total] ) = TRUE (), CALCULATE ( [Re-let Rate %], REMOVEFILTERS ( dim_region ) ), [Re-let Rate %] )
+		formatString: 0.0%
+		displayFolder: 3 Social housing stock
+		lineageTag: ad99e501-c15b-5082-8d6b-79ac1b29454c
+
+	/// Bar for the share of homes re-let, London against the rest
+	measure 'Pic Group Relet' =
+			VAR _v = [Re-let Rate incl England]
+			VAR _top = MAXX ( ALLSELECTED ( dim_region[region_group] ), [Re-let Rate incl England] )
+			VAR _w = MAX ( 18, 150 * DIVIDE ( _v, _top ) )
+			VAR _c = SWITCH ( SELECTEDVALUE ( dim_region[region_group] ), "London", "a", "England", "s", "n" )
+			RETURN
+			    IF (
+			        ISBLANK ( _v ),
+			        BLANK (),
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 30' font-family='Segoe UI'><defs><linearGradient id='a' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%23E58A12' stop-opacity='1'/><stop offset='1' stop-color='%23FFC457' stop-opacity='1'/></linearGradient><linearGradient id='s' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%235B46B0' stop-opacity='1'/><stop offset='1' stop-color='%239385E0' stop-opacity='1'/></linearGradient><linearGradient id='n' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%238E82C9' stop-opacity='1'/><stop offset='1' stop-color='%23B9B0E6' stop-opacity='1'/></linearGradient></defs><rect y='6' width='150' height='18' rx='9' fill='%23E9E5F5'/><rect y='6' width='"
+			        & FORMAT ( _w, "0.0" )
+			        & "' height='18' rx='9' fill='url(%23"
+			        & _c
+			        & ")'/></svg>"
+			    )
+		displayFolder: 9 Pictures
+		lineageTag: dddee3a2-705a-51a8-9eb7-af5749b3e550
+		dataCategory: ImageUrl
+
+	/// The rate used to place dots on the Pressure chart. Its scale can't show zero, so councils with none sit at 0.05, on the bottom row
+	measure 'TA Rate on Chart' =
+			VAR _v = [TA per 1,000 Households]
+			RETURN
+			    IF ( NOT ISBLANK ( _v ), MAX ( _v, 0.05 ) )
+		formatString: 0.0
+		displayFolder: 8 Map
+		lineageTag: fd69b24f-9f45-5bac-9921-073f80fee212
+
+	/// Keeps the five councils where social rent is the smallest share of market rent
+	measure 'Rent Lowest Five' =
+			VAR _me = [Social Rent as % of Market]
+			VAR _t = FILTER ( ADDCOLUMNS ( ALLSELECTED ( dim_local_authority[la_name] ), "@r", [Social Rent as % of Market] ), NOT ISBLANK ( [@r] ) )
+			VAR _below = COUNTROWS ( FILTER ( _t, [@r] < _me ) )
+			RETURN
+			    IF ( NOT ISBLANK ( _me ) && _below < 5, 1 )
+		formatString: 0
+		displayFolder: 4 Rents and affordability (weekly, GBP)
+		lineageTag: 5bb579ad-aac3-5fcc-b34f-5e9d5ef0d3c8
+
+	/// Keeps the five councils where social rent is the largest share of market rent
+	measure 'Rent Highest Five' =
+			VAR _me = [Social Rent as % of Market]
+			VAR _t = FILTER ( ADDCOLUMNS ( ALLSELECTED ( dim_local_authority[la_name] ), "@r", [Social Rent as % of Market] ), NOT ISBLANK ( [@r] ) )
+			VAR _below = COUNTROWS ( FILTER ( _t, [@r] < _me ) )
+			RETURN
+			    IF ( NOT ISBLANK ( _me ) && _below >= 5 && COUNTROWS ( FILTER ( _t, [@r] > _me ) ) < 5, 1 )
+		formatString: 0
+		displayFolder: 4 Rents and affordability (weekly, GBP)
+		lineageTag: 8c2cf053-2acb-5848-a5c7-125160da529b
+
+	measure 'Note Top Pressure' =
+			VAR _c = [Top Pressure Council]
+			RETURN
+			    FORMAT ( CALCULATE ( [TA per 1,000 Households], dim_local_authority[la_name] = _c ), "0" ) & " in every 1,000 households are in temporary accommodation"
+		displayFolder: 7 Report text
+		lineageTag: 124629fc-909a-5565-9c74-26d726c32ebf
+
+	measure 'Note TA' =
+			VAR _since = [TA Change since Sep 2019 %]
+			VAR _year = [TA Change vs Year Earlier %]
+			RETURN
+			    IF (
+			        ISBLANK ( _since ) && ISBLANK ( _year ),
+			        "No earlier figures to compare",
+			        IF ( ISBLANK ( _since ), "", FORMAT ( ABS ( _since ), "0%" ) & IF ( _since >= 0, " more", " fewer" ) & " than in September 2019" )
+			            & IF ( ISBLANK ( _since ) || ISBLANK ( _year ), "", ", " )
+			            & IF ( ISBLANK ( _year ), "", FORMAT ( ABS ( _year ), "0.0%" ) & IF ( _year >= 0, " more", " fewer" ) & " than a year earlier" )
+			    )
+		displayFolder: 7 Report text
+		lineageTag: 69e3adff-cdce-5b1e-800b-392961667eda
+
+	/// Title for the list of councils with the highest pressure scores, kept short enough for the card
+	measure 'Title Top Pressure' =
+			VAR _t = FILTER ( ADDCOLUMNS ( VALUES ( dim_local_authority[la_name] ), "@s", [Pressure Index 2024/25] ), NOT ISBLANK ( [@s] ) )
+			VAR _best = ROUND ( MAXX ( _t, [@s] ), 0 )
+			VAR _tied = FILTER ( _t, ROUND ( [@s], 0 ) = _best )
+			VAR _pair = CONCATENATEX ( _tied, dim_local_authority[la_name], " and ", dim_local_authority[la_name], ASC )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        COUNTROWS ( _tied ) = 0, "No pressure score",
+			        COUNTROWS ( _tied ) = 1 && LEN ( _pair ) > 12, _pair & " scores highest",
+			        COUNTROWS ( _tied ) = 1, _pair & " has the highest pressure score",
+			        COUNTROWS ( _tied ) = 2 && LEN ( _pair ) <= 18, _pair & " share the top score",
+			        COUNTROWS ( _tied ) = 2, "Two councils share the top score",
+			        COUNTROWS ( _tied ) & " councils share the top score"
+			    )
+		displayFolder: 7 Report text
+		lineageTag: 19d40be8-4c59-5eaa-9890-af8a41753814
+
+	/// Amber for London, lilac for everywhere else
+	measure 'Colour London Council' = IF ( SELECTEDVALUE ( dim_local_authority[region_name] ) = "London", "#E58A12", "#8E82C9" )
+		displayFolder: 8 Map
+		lineageTag: 1ed5feb8-709e-54d1-aba2-6f5a4698587e
 
 	partition _Measures = m
 		mode: import

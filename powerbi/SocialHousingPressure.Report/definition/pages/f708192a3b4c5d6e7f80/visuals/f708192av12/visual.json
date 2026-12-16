@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "f708192av12",
   "position": {
-    "x": 50,
-    "y": 198,
+    "x": 679,
+    "y": 248,
     "z": 12000,
-    "height": 396,
-    "width": 561,
+    "height": 346,
+    "width": 562,
     "tabOrder": 12000
   },
   "visual": {
@@ -19,35 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Sources",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "15pt",
-                      "color": "#1E1B26"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "8pt",
-                      "color": "#5E5A68"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Homelessness",
+                    "value": "Missing returns",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "12pt",
-                      "color": "#1E1B26"
+                      "color": "#1F1A2E"
                     }
                   }
                 ]
@@ -55,10 +31,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "MHCLG statutory homelessness tables A1 and TA1, every quarter from July 2019 to March 2026.",
+                    "value": "Up to about 30 councils miss a quarter. England and region figures are MHCLG's totals, which include estimates. Council figures use only what was reported.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "12pt",
+                      "fontSize": "11.5pt",
                       "color": "#5E5A68"
                     }
                   }
@@ -70,7 +46,7 @@
                     "value": "",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "8pt",
+                      "fontSize": "7pt",
                       "color": "#5E5A68"
                     }
                   }
@@ -79,11 +55,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "New lettings and rents",
+                    "value": "New lettings",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "12pt",
-                      "color": "#1E1B26"
+                      "color": "#1F1A2E"
                     }
                   }
                 ]
@@ -91,10 +67,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "MHCLG social housing lettings (CORE), tables 1d and 1e, to 2024/25.",
+                    "value": "Adding up councils gives 252,917 for 2024/25. MHCLG's headline of about 263,000 also allows for missing records.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "12pt",
+                      "fontSize": "11.5pt",
                       "color": "#5E5A68"
                     }
                   }
@@ -106,7 +82,7 @@
                     "value": "",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "8pt",
+                      "fontSize": "7pt",
                       "color": "#5E5A68"
                     }
                   }
@@ -115,11 +91,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Housing association homes",
+                    "value": "Rent comparison",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "12pt",
-                      "color": "#1E1B26"
+                      "color": "#1F1A2E"
                     }
                   }
                 ]
@@ -127,10 +103,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Regulator of Social Housing, stock and rents from 2015 to 2025.",
+                    "value": "Social rent is 50% of market rent here, weighted by re-lets. MHCLG weights it differently and reports 41%.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "12pt",
+                      "fontSize": "11.5pt",
                       "color": "#5E5A68"
                     }
                   }
@@ -142,7 +118,7 @@
                     "value": "",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "8pt",
+                      "fontSize": "7pt",
                       "color": "#5E5A68"
                     }
                   }
@@ -151,11 +127,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Licence",
+                    "value": "Rates for past years",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "12pt",
-                      "color": "#1E1B26"
+                      "color": "#1F1A2E"
                     }
                   }
                 ]
@@ -163,10 +139,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "All published on GOV.UK under the Open Government Licence v3.0.",
+                    "value": "Supply rates divide by the latest household estimates. All councils use April 2024 boundaries.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "12pt",
+                      "fontSize": "11.5pt",
                       "color": "#5E5A68"
                     }
                   }
@@ -178,43 +154,7 @@
                     "value": "",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "8pt",
-                      "color": "#5E5A68"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Code and data",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "12pt",
-                      "color": "#1E1B26"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "github.com/BHobbs-0/social-housing-pressure",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "12pt",
-                      "color": "#5E5A68"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "8pt",
+                      "fontSize": "7pt",
                       "color": "#5E5A68"
                     }
                   }

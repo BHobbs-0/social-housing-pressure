@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
-  "name": "d5e6f708v12",
+  "name": "241a5d7av51",
   "position": {
-    "x": 258,
-    "y": 194,
-    "z": 12000,
-    "height": 24,
-    "width": 86,
-    "tabOrder": 12000
+    "x": 1525,
+    "y": 735,
+    "z": 51000,
+    "height": 28,
+    "width": 347,
+    "tabOrder": 51000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Social Homes per 1,000 Households"
+                  "Property": "Title Top Pressure"
                 }
               },
-              "queryRef": "_Measures.Social Homes per 1,000 Households",
-              "nativeQueryRef": "Social Homes per 1,000 Households"
+              "queryRef": "_Measures.Title Top Pressure",
+              "nativeQueryRef": "Title Top Pressure"
             }
           ]
         }
@@ -47,7 +47,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "14D"
                 }
               }
             },
@@ -56,7 +56,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1E1B26'"
+                      "Value": "'#1F1A2E'"
                     }
                   }
                 }
@@ -72,7 +72,7 @@
             "horizontalAlignment": {
               "expr": {
                 "Literal": {
-                  "Value": "'right'"
+                  "Value": "'left'"
                 }
               }
             },
